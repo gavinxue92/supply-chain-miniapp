@@ -1,102 +1,187 @@
 .search-page {
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--paper);
 }
 
 .search-head {
-  padding: 28rpx 24rpx 16rpx;
+  padding: 0 32rpx 32rpx;
 }
 
-.history-section {
-  margin: 44rpx 24rpx 0;
-}
-
-.history-head {
+/* 区块头：中文主标 + 英文小标，右侧可选动作 */
+.sec-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
+  padding: 52rpx 32rpx 20rpx;
 }
 
-.history-title {
-  color: #2b2b2b;
-  font-size: 30rpx;
-  font-weight: 600;
+.sec-head.tight {
+  padding-top: 16rpx;
 }
 
-.trash-icon {
-  width: 40rpx;
-  height: 40rpx;
+.sec-title {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
 }
 
-.history-list {
+.sec-t {
+  color: var(--ink);
+  font-size: 32rpx;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.sec-en {
+  margin-left: 12rpx;
+  color: var(--ink-3);
+  font-size: 18rpx;
+  letter-spacing: 0.18em;
+}
+
+.sec-more {
+  flex-shrink: 0;
+  max-width: 320rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-3);
+  font-size: 22rpx;
+}
+
+/* 常搜标签 */
+.chips {
   display: flex;
   flex-wrap: wrap;
   gap: 16rpx;
-  margin-top: 24rpx;
+  padding: 0 32rpx;
 }
 
-.history-chip {
-  padding: 12rpx 24rpx;
-  border-radius: 28rpx;
-  background: #f6f6f6;
-  color: #5b5b5b;
+.chip {
+  padding: 14rpx 24rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 999rpx;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 24rpx;
+}
+
+.chip.hot {
+  border-color: var(--brand-tint);
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+}
+
+.chip-hover {
+  opacity: 0.7;
+}
+
+/* 看过的词 */
+.hist {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 32rpx;
+  border-bottom: 1rpx solid var(--line);
+  color: var(--ink-2);
   font-size: 26rpx;
 }
 
-.floating-music {
-  position: fixed;
-  right: -16rpx;
-  top: 420rpx;
-  width: 88rpx;
-  height: 88rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 6rpx 22rpx rgba(0, 0, 0, 0.08);
+.hist-hover {
+  background: var(--surface-2);
 }
 
-.floating-music image {
-  width: 44rpx;
-  height: 44rpx;
+.hist-label {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  min-width: 0;
+}
+
+.hist-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 时钟图标：纯 CSS，不引资源 */
+.hist-clock {
+  position: relative;
+  width: 28rpx;
+  height: 28rpx;
+  flex-shrink: 0;
+  border: 2rpx solid var(--ink-3);
+  border-radius: 999rpx;
+}
+
+.hist-clock::before {
+  content: '';
+  position: absolute;
+  left: 11rpx;
+  top: 5rpx;
+  width: 2rpx;
+  height: 8rpx;
+  background: var(--ink-3);
+}
+
+.hist-clock::after {
+  content: '';
+  position: absolute;
+  left: 11rpx;
+  top: 11rpx;
+  width: 6rpx;
+  height: 2rpx;
+  background: var(--ink-3);
+}
+
+/* 单条删除：纯 CSS 叉 */
+.hist-del {
+  position: relative;
+  width: 56rpx;
+  height: 56rpx;
+  flex-shrink: 0;
+}
+
+.hist-del::before,
+.hist-del::after {
+  content: '';
+  position: absolute;
+  left: 27rpx;
+  top: 18rpx;
+  width: 2rpx;
+  height: 20rpx;
+  background: var(--ink-3);
+}
+
+.hist-del::before {
+  transform: rotate(45deg);
+}
+
+.hist-del::after {
+  transform: rotate(-45deg);
 }
 
 .inline-state {
-  padding: 80rpx 40rpx;
+  padding: 96rpx 40rpx;
   text-align: center;
-  color: #9c8b74;
-  font-size: 26rpx;
-}
-
-.result-head {
-  padding: 24rpx 28rpx 8rpx;
-  color: #2b2b2b;
-  font-size: 26rpx;
-  font-weight: 500;
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20rpx;
-  padding: 20rpx 20rpx 0;
-}
-
-.result-tip {
-  padding: 36rpx 20rpx 20rpx;
-  text-align: center;
-  color: #9c8b74;
+  color: var(--ink-3);
   font-size: 24rpx;
 }
 
 .home-button {
-  margin: 20rpx auto 0;
-  padding: 12rpx 40rpx;
-  border-radius: 32rpx;
-  background: #3f6b4a;
+  margin: 40rpx auto 0;
+  width: 320rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999rpx;
+  background: var(--brand);
   color: #ffffff;
   font-size: 26rpx;
+  font-weight: 500;
+  line-height: 1;
 }
 
 .bottom-space {

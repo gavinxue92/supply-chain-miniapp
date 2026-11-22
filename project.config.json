@@ -1,5 +1,5 @@
 {
-  "appid": "wx3fa8bc84f2dc94ba",
+  "appid": "wx91566e6e5b1042f3",
   "projectname": "supply-chain-miniapp",
   "compileType": "miniprogram",
   "miniprogramRoot": "./",
@@ -40,10 +40,35 @@
       {
         "value": ".ts",
         "type": "suffix"
+      },
+      {
+        "value": "design",
+        "type": "folder"
+      },
+      {
+        "value": "docs",
+        "type": "folder"
+      },
+      {
+        "value": "scripts",
+        "type": "folder"
+      },
+      {
+        "value": ".scratch",
+        "type": "folder"
+      },
+      {
+        "value": ".md",
+        "type": "suffix"
+      },
+      {
+        "value": "package-lock.json",
+        "type": "file"
       }
     ],
     "include": []
   },
   "simulatorPluginLibVersion": {},
-  "editorSetting": {}
+  "editorSetting": {},
+  "isGameTourist": false
 }

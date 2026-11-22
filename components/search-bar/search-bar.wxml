@@ -9,5 +9,4 @@
     bindinput="onInput"
     bindconfirm="onSearch"
   />
-  <text class="search-action" bindtap="onSearch">搜索</text>
 </view>

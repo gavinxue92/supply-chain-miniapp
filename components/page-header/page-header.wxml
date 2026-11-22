@@ -14,5 +14,8 @@
     </view>
 
     <view class="title">{{title}}</view>
+
+    <!-- 右侧留出与微信原生胶囊等宽的空间，避免标题被系统按钮遮挡 -->
+    <view class="capsule-placeholder" />
   </view>
 </view>

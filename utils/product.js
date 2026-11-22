@@ -2,8 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.NEGOTIABLE_PRICE = void 0;
 exports.toSpecViews = toSpecViews;
-exports.toProductCardData = toProductCardData;
-exports.toProductCards = toProductCards;
+exports.toProductRowData = toProductRowData;
+exports.toProductRows = toProductRows;
 const url_1 = require("./url");
 exports.NEGOTIABLE_PRICE = '面议';
 function toSpecViews(specifications) {
@@ -13,15 +13,18 @@ function toSpecViews(specifications) {
         isNegotiable: spec.priceDisplay === exports.NEGOTIABLE_PRICE,
     }));
 }
-function toProductCardData(product, baseUrl) {
+function toProductRowData(product, baseUrl) {
+    const specs = product.specifications ?? [];
+    const priceDisplay = specs.length > 0 ? specs[0].priceDisplay : '';
     return {
         id: product.id,
         imageUrl: (0, url_1.resolveImageUrl)(product.mainImageUrl, baseUrl),
         name: product.name,
-        specifications: toSpecViews(product.specifications),
-        notice: product.referencePriceNotice,
+        specSummary: specs.map((spec) => spec.name).join('/'),
+        priceDisplay,
+        showCurrency: priceDisplay !== '' && priceDisplay !== exports.NEGOTIABLE_PRICE,
     };
 }
-function toProductCards(products, baseUrl) {
-    return products.map((product) => toProductCardData(product, baseUrl));
+function toProductRows(products, baseUrl) {
+    return products.map((product) => toProductRowData(product, baseUrl));
 }

@@ -1,27 +1,27 @@
 .contact-card {
-  margin: 20rpx;
-  padding: 28rpx;
-  background: #ffffff;
-  border-radius: 20rpx;
+  margin-top: 28rpx;
+  padding-top: 28rpx;
+  border-top: 1rpx solid var(--line);
 }
 
 .card-title {
-  margin-bottom: 16rpx;
+  margin-bottom: 8rpx;
+  color: var(--ink);
   font-size: 28rpx;
   font-weight: 500;
 }
 
 .contact-item {
   padding: 16rpx 0;
-  border-top: 1rpx solid #f0f0f0;
 }
 
 .contact-item:first-of-type {
-  border-top: 0;
+  padding-top: 12rpx;
 }
 
 .contact-name {
-  margin-bottom: 12rpx;
+  margin-bottom: 10rpx;
+  color: var(--ink);
   font-size: 26rpx;
   font-weight: 500;
 }
@@ -31,7 +31,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12rpx;
-  padding: 6rpx 0;
+  padding: 8rpx 0;
 }
 
 .contact-value {
@@ -40,14 +40,14 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 24rpx;
-  color: #3f4550;
+  color: var(--ink-2);
+  font-size: 26rpx;
 }
 
 .contact-actions {
   display: flex;
   flex-shrink: 0;
-  gap: 8rpx;
+  gap: 12rpx;
 }
 
 .mini-btn {
@@ -55,13 +55,12 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: auto;
-  height: 36rpx;
-  padding: 0 8rpx;
-  border-radius: 6rpx;
-  background: #fff3d6;
-  color: #9a6b00;
-  font-size: 18rpx;
+  height: 48rpx;
+  padding: 0 18rpx;
+  border-radius: 8rpx;
+  background: var(--brand-tint);
+  color: var(--brand);
+  font-size: 22rpx;
   line-height: 1;
 }
 
@@ -72,18 +71,20 @@
 .qr-row {
   display: flex;
   align-items: center;
-  gap: 20rpx;
-  padding: 12rpx 0;
+  gap: 24rpx;
+  padding: 16rpx 0;
 }
 
 .qr-image {
   display: block;
-  width: 160rpx;
-  height: 160rpx;
+  width: 180rpx;
+  height: 180rpx;
   flex-shrink: 0;
+  border-radius: 8rpx;
+  overflow: hidden;
 }
 
 .qr-hint {
+  color: var(--ink-3);
   font-size: 22rpx;
-  color: #8a8f99;
 }

@@ -10,15 +10,6 @@ export interface ProductSpecView {
   isNegotiable: boolean;
 }
 
-/** 产品卡展示数据；图片地址已与当前环境基址拼接。 */
-export interface ProductCardData {
-  id: number;
-  imageUrl: string;
-  name: string;
-  specifications: ProductSpecView[];
-  notice: string;
-}
-
 export function toSpecViews(specifications: PublicProductSummary['specifications']): ProductSpecView[] {
   return specifications.map((spec) => ({
     name: spec.name,
@@ -27,16 +18,29 @@ export function toSpecViews(specifications: PublicProductSummary['specifications
   }));
 }
 
-export function toProductCardData(product: PublicProductSummary, baseUrl: string): ProductCardData {
+/** 横向商品行（product-row）展示数据；图片地址已与当前环境基址拼接，价格仍原样取自 priceDisplay。 */
+export interface ProductRowData {
+  id: number;
+  imageUrl: string;
+  name: string;
+  specSummary: string;
+  priceDisplay: string;
+  showCurrency: boolean;
+}
+
+export function toProductRowData(product: PublicProductSummary, baseUrl: string): ProductRowData {
+  const specs = product.specifications ?? [];
+  const priceDisplay = specs.length > 0 ? specs[0].priceDisplay : '';
   return {
     id: product.id,
     imageUrl: resolveImageUrl(product.mainImageUrl, baseUrl),
     name: product.name,
-    specifications: toSpecViews(product.specifications),
-    notice: product.referencePriceNotice,
+    specSummary: specs.map((spec) => spec.name).join('/'),
+    priceDisplay,
+    showCurrency: priceDisplay !== '' && priceDisplay !== NEGOTIABLE_PRICE,
   };
 }
 
-export function toProductCards(products: PublicProductSummary[], baseUrl: string): ProductCardData[] {
-  return products.map((product) => toProductCardData(product, baseUrl));
+export function toProductRows(products: PublicProductSummary[], baseUrl: string): ProductRowData[] {
+  return products.map((product) => toProductRowData(product, baseUrl));
 }

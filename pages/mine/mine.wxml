@@ -1,52 +1,62 @@
 <view class="mine-page">
-  <page-header title="个人中心" />
+  <page-header title="我的" />
 
-  <view class="floating-music" bindtap="onUnavailable">
-    <image src="/assets/icons/line/music-note.png" mode="aspectFit" />
-  </view>
-
-  <view class="profile">
-    <view class="welcome">欢迎回来</view>
-    <view class="user-row">
-      <view class="user-info">
-        <view class="user-name">小程序用户_B7g0</view>
-        <button class="login-button" hover-class="none" bindtap="onUnavailable">立即登录</button>
-      </view>
-      <image class="avatar" src="/assets/illustrations/avatar-default.png" mode="aspectFit" />
-    </view>
-    <view class="stats">
-      <view class="stat" bindtap="onUnavailable">
-        <view class="stat-value">***</view>
-        <view class="stat-label">余额</view>
-      </view>
-      <view class="stat" bindtap="onUnavailable">
-        <view class="stat-value">***</view>
-        <view class="stat-label">积分</view>
-      </view>
-      <view class="stat" bindtap="onUnavailable">
-        <view class="stat-value">***</view>
-        <view class="stat-label">优惠券</view>
+  <view class="mine-content">
+    <view class="mine-head">
+      <view class="brand-logo">{{shop.logoText}}</view>
+      <view class="brand-copy">
+        <view class="brand-name">{{shop.name}}</view>
+        <view class="brand-slogan">{{shop.slogan}}</view>
       </view>
     </view>
-  </view>
 
-  <view class="member-card" bindtap="onUnavailable">
-    <view class="member-left">
-      <view class="member-title">普通会员</view>
-      <view class="member-sub">获取积分升级</view>
+    <view class="info-card">
+      <view class="info-row">
+        <image class="info-icon" src="/assets/icons/line/map-pin.png" mode="aspectFit" />
+        <view class="info-copy">
+          <view class="info-key">地址</view>
+          <view class="info-value">{{shop.address}}</view>
+        </view>
+      </view>
+      <view class="info-row">
+        <image class="info-icon" src="/assets/icons/line/calendar-check.png" mode="aspectFit" />
+        <view class="info-copy">
+          <view class="info-key">营业时间</view>
+          <view class="info-value">{{shop.hours}}</view>
+        </view>
+      </view>
+      <view class="info-row" hover-class="info-row-hover" bindtap="onCall">
+        <image class="info-icon" src="/assets/icons/line/headset.png" mode="aspectFit" />
+        <view class="info-copy">
+          <view class="info-key">电话</view>
+          <view class="info-value num">{{shop.phoneText}}</view>
+        </view>
+      </view>
     </view>
-    <view class="member-right">
-      <view>领取会员卡</view>
-      <view class="member-link">会员权益 ›</view>
-    </view>
-  </view>
 
-  <view class="feature-card">
-    <view wx:for="{{features}}" wx:key="label" class="feature-item" bindtap="onUnavailable">
-      <image class="feature-icon" src="{{item.icon}}" mode="aspectFit" />
-      <view class="feature-label">{{item.label}}</view>
+    <view class="cta-block">
+      <view class="cta-title">{{shop.ctaTitle}}</view>
+      <view class="cta-desc">{{shop.ctaDescription}}</view>
+      <view class="cta-row">
+        <view class="cta-wechat" hover-class="cta-wechat-hover" bindtap="onCopyWechat">微信号 {{shop.wechat}}</view>
+        <view class="cta-pill" hover-class="cta-pill-hover" bindtap="onCall">拨打电话</view>
+      </view>
     </view>
-  </view>
 
-  <view class="bottom-space" />
+    <view class="list-card">
+      <view
+        wx:for="{{explanations}}"
+        wx:key="key"
+        class="list-item"
+        hover-class="list-item-hover"
+        data-key="{{item.key}}"
+        bindtap="onExplain"
+      >
+        <text>{{item.title}}</text>
+        <view class="list-chevron"></view>
+      </view>
+    </view>
+
+    <view class="foot-note">{{shop.name}} · 版本 {{shop.version}}</view>
+  </view>
 </view>

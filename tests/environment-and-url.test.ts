@@ -3,12 +3,12 @@ import { getApiBaseUrl } from '../config/environment';
 import { resolveImageUrl } from '../utils/url';
 
 describe('环境基址', () => {
-  it('开发默认指向本地后端', () => {
-    expect(getApiBaseUrl('development')).toBe('http://localhost:8080');
+  it('开发版与体验版共用同一台测试服务器（本项目不在本地跑后端）', () => {
+    expect(getApiBaseUrl('development')).toBe('http://212.64.84.45:8080');
+    expect(getApiBaseUrl('trial')).toBe('http://212.64.84.45:8080');
   });
 
-  it('体验与生产使用各自独立的环境基址', () => {
-    expect(getApiBaseUrl('trial')).toBe('https://trial.example.invalid');
+  it('生产环境使用独立基址，与测试服务器隔离', () => {
     expect(getApiBaseUrl('production')).toBe('https://api.example.invalid');
   });
 

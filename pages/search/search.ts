@@ -1,7 +1,8 @@
 import { catalogApi, SEARCH_LOAD_FAILED_MESSAGE } from '../../api/catalog';
 import { getApiBaseUrl } from '../../config/environment';
+import { RECOMMENDED_LIMIT } from '../../config/search';
 import { getAppGlobalData, setSearchKeyword } from '../../utils/app-state';
-import { toProductCards, type ProductCardData } from '../../utils/product';
+import { toProductRows, type ProductRowData } from '../../utils/product';
 import { createLatestRequestGuard } from '../../utils/race';
 import { debounce, normalizeSearchKeyword, SEARCH_DEBOUNCE_MS, type DebouncedAction } from '../../utils/search';
 
@@ -14,9 +15,11 @@ interface SearchData {
   keyword: string;
   submittedKeyword: string;
   state: SearchState;
-  products: ProductCardData[];
+  products: ProductRowData[];
   errorMessage: string;
   history: string[];
+  hotKeywords: string[];
+  recommended: ProductRowData[];
 }
 
 Page({
@@ -30,6 +33,8 @@ Page({
     products: [],
     errorMessage: '',
     history: [],
+    hotKeywords: [],
+    recommended: [],
   } as SearchData,
 
   onLoad(options: Record<string, string | undefined>) {
@@ -50,8 +55,11 @@ Page({
 
     const keyword = options.keyword ?? getAppGlobalData().searchKeyword ?? '';
     this.setData({ keyword });
+    this.loadHotKeywords();
     if (normalizeSearchKeyword(keyword)) {
       void this.runSearch(keyword);
+    } else {
+      this.loadRecommended();
     }
   },
 
@@ -82,14 +90,14 @@ Page({
     this.setData({ keyword, submittedKeyword: keyword, state: 'loading', products: [], errorMessage: '' });
     setSearchKeyword(keyword);
 
-    const result = await catalogApi.searchProducts(keyword);
+    const result = await catalogApi.searchProducts(keyword, { page: 1, pageSize: 20 });
     if (!this.requestGuard.isLatest(token)) {
       return;
     }
     this.saveHistory(keyword);
 
     if (result.kind === 'success') {
-      this.setData({ products: toProductCards(result.data, getApiBaseUrl()), state: 'ready' });
+      this.setData({ products: toProductRows(result.data.items, getApiBaseUrl()), state: 'ready' });
       return;
     }
     if (result.kind === 'empty') {
@@ -101,6 +109,41 @@ Page({
       state: 'error',
       errorMessage: result.kind === 'failure' ? result.message : SEARCH_LOAD_FAILED_MESSAGE,
     });
+  },
+
+  /** 热词由公开接口下发；失败或空表时不显示「常搜」区，不伪造数据。 */
+  loadHotKeywords(): void {
+    void catalogApi.getHotKeywords().then((result) => {
+      if (result.kind === 'success') {
+        this.setData({ hotKeywords: result.data });
+      }
+    });
+  },
+
+  /** 「为你推荐」按后端 sortOrder 取前 N 个已上架产品；失败或空表时不显示该区。 */
+  loadRecommended(): void {
+    void catalogApi.getRecommendedProducts(RECOMMENDED_LIMIT).then((result) => {
+      if (result.kind === 'success') {
+        this.setData({ recommended: toProductRows(result.data, getApiBaseUrl()) });
+      }
+    });
+  },
+
+  onHotTap(event: { currentTarget: { dataset: { value: string } } }): void {
+    this.debouncedSearch?.cancel();
+    this.setData({ keyword: event.currentTarget.dataset.value });
+    void this.runSearch(event.currentTarget.dataset.value);
+  },
+
+  onHistoryRemove(event: { currentTarget: { dataset: { value: string } } }): void {
+    const target = event.currentTarget.dataset.value;
+    const history = this.data.history.filter((item) => item !== target);
+    this.setData({ history });
+    try {
+      wx.setStorageSync(HISTORY_STORAGE_KEY, history);
+    } catch {
+      wx.showToast({ title: '搜索历史保存失败', icon: 'none' });
+    }
   },
 
   onKeywordInput(event: { detail: { value: string } }): void {
@@ -151,10 +194,6 @@ Page({
         wx.showToast({ title: '搜索历史已清除', icon: 'none' });
       },
     });
-  },
-
-  onUnavailable(): void {
-    wx.showToast({ title: '暂未开放', icon: 'none' });
   },
 
   onRetry(): void {

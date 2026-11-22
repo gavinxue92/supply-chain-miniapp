@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createRequestClient, type HttpRequestOptions, type HttpResponse, type RequestClient } from '../api/request';
 import { createCatalogApi, PREVIEW_CATEGORY_LIMIT, PREVIEW_PRODUCT_LIMIT } from '../api/catalog';
 import type { ApiResult } from '../utils/result';
-import type { PublicCategory, PublicProductSummary } from '../types/catalog';
+import type { ProductPage, PublicCategory, PublicProductSummary } from '../types/catalog';
 
 const baseUrl = 'http://localhost:8080';
 
@@ -15,6 +15,10 @@ function summary(id: number): PublicProductSummary {
     specifications: [{ name: '500g/份', priceDisplay: '¥12.30' }],
     referencePriceNotice: '参考价仅供参考，实际价格以客服沟通为准',
   };
+}
+
+function page(items: PublicProductSummary[]): ProductPage {
+  return { items, total: items.length, page: 1, pageSize: 20 };
 }
 
 function transportReturning(response: HttpResponse): (options: HttpRequestOptions) => Promise<HttpResponse> {
@@ -95,9 +99,9 @@ describe('公开目录接口封装', () => {
 
   it('分类产品预览按分类树顺序合并前几个分类的产品', async () => {
     const { request, spy } = fakeRequestClient((path) => {
-      if (path === '/api/v1/categories/1/products') return { kind: 'success', data: [summary(1001)] };
-      if (path === '/api/v1/categories/2/products') return { kind: 'success', data: [summary(1002)] };
-      return { kind: 'success', data: [summary(1003)] };
+      if (path.startsWith('/api/v1/categories/1/products')) return { kind: 'success', data: page([summary(1001)]) };
+      if (path.startsWith('/api/v1/categories/2/products')) return { kind: 'success', data: page([summary(1002)]) };
+      return { kind: 'success', data: page([summary(1003)]) };
     });
     const api = createCatalogApi(request);
 
@@ -111,7 +115,7 @@ describe('公开目录接口封装', () => {
   });
 
   it('公开目录接口的搜索调用不传分类筛选参数', async () => {
-    const { request, spy } = fakeRequestClient(() => ({ kind: 'success', data: [summary(1002), summary(1001)] }));
+    const { request, spy } = fakeRequestClient(() => ({ kind: 'success', data: page([summary(1002), summary(1001)]) }));
     const api = createCatalogApi(request);
 
     const result = await api.searchProducts('牛腩');
@@ -120,7 +124,20 @@ describe('公开目录接口封装', () => {
     expect(spy).toHaveBeenCalledTimes(1);
     expect(result.kind).toBe('success');
     if (result.kind !== 'success') return;
-    expect(result.data.map((item) => item.id)).toEqual([1002, 1001]);
+    expect(result.data.items.map((item) => item.id)).toEqual([1002, 1001]);
+  });
+
+  it('热词与推荐分别请求约定的公开路径并透传 limit', async () => {
+    const { request, spy } = fakeRequestClient(() => ({ kind: 'success', data: [] }));
+    const api = createCatalogApi(request);
+
+    await api.getHotKeywords();
+    await api.getRecommendedProducts(2);
+
+    expect(spy.mock.calls.map(([path]) => path)).toEqual([
+      '/api/v1/search/hot-keywords',
+      '/api/v1/products/recommended?limit=2',
+    ]);
   });
 
   it('预览请求全部失败时返回失败结果', async () => {

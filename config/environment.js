@@ -8,7 +8,9 @@ exports.getApiBaseUrl = getApiBaseUrl;
  * 上线前由部署者替换为已配置合法域名的真实地址。
  */
 exports.ENVIRONMENTS = {
-    development: { baseUrl: 'http://localhost:8080' },
+    // 开发版 / 预览 / 真机调试：本项目不在本地运行后端（电脑关闭也要可用），
+    // 因此开发环境同样指向线上服务器；需要连本地后端时再临时改回 http://localhost:8080
+    development: { baseUrl: 'http://212.64.84.45:8080' },
     // 体验版：腾讯云试用机，HTTP + 公网 IP，仅在真机「打开调试」时可用
     trial: { baseUrl: 'http://212.64.84.45:8080' },
     production: { baseUrl: 'https://api.example.invalid' },

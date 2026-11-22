@@ -120,6 +120,13 @@ Page({
       });
   },
 
+  /** 右栏是一条连续长列表，全部组都要有真实内容，否则未点击的分类会一直停在「加载中」。 */
+  loadAllGroups(): void {
+    this.data.groups.forEach((group) => {
+      void this.loadGroup(group.categoryId);
+    });
+  },
+
   async loadTree(): Promise<void> {
     const token = this.requestGuard.begin();
     this.setData({ state: 'loading', errorMessage: '', firstLevel: [], groups: [], activeGroupAnchor: '' });
@@ -160,7 +167,7 @@ Page({
     const activeFirstId = firstLevel[0].id;
     this.setData({ firstLevel, groups, activeFirstId, state: 'ready' });
     setTimeout(() => this.measureGroupOffsets(), 0);
-    this.loadPrimary(activeFirstId);
+    this.loadAllGroups();
   },
 
   async loadGroup(categoryId: number, force = false): Promise<void> {
@@ -190,13 +197,13 @@ Page({
     const token = guard.begin();
     this.setGroupPatch(index, { state: 'loading', message: '', products: [] });
 
-    const result = await catalogApi.getCategoryProducts(categoryId);
+    const result = await catalogApi.getCategoryProducts(categoryId, { pageSize: 50 });
     if (!guard.isLatest(token)) {
       return;
     }
 
     if (result.kind === 'success' || result.kind === 'empty') {
-      const products = result.kind === 'success' ? toProductRows(result.data, getApiBaseUrl()) : [];
+      const products = result.kind === 'success' ? toProductRows(result.data.items, getApiBaseUrl()) : [];
       this.productCache[categoryId] = products;
       this.setGroupPatch(index, {
         state: products.length > 0 ? 'success' : 'empty',

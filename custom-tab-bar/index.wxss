@@ -8,8 +8,9 @@
   display: flex;
   align-items: center;
   justify-content: space-around;
-  background: #ffffff;
-  border-top: 1rpx solid #eeeeee;
+  background: var(--surface);
+  border-top: 1rpx solid var(--line);
+  z-index: 100;
 }
 
 .tab-item {
@@ -30,26 +31,21 @@
 }
 
 .tab-item.active .tab-card {
-  background: #e6f1e7;
+  background: var(--brand-tint);
 }
 
 .tab-icon {
-  width: 36rpx;
-  height: 36rpx;
-  filter: grayscale(1) opacity(0.45);
-}
-
-.tab-item.active .tab-icon {
-  filter: none;
+  width: 42rpx;
+  height: 42rpx;
 }
 
 .tab-text {
   margin-top: 2rpx;
-  color: #9c8b74;
-  font-size: 21rpx;
+  color: var(--ink-3);
+  font-size: 20rpx;
 }
 
 .tab-item.active .tab-text {
-  color: #4f7b58;
-  font-weight: 600;
+  color: var(--brand);
+  font-weight: 500;
 }

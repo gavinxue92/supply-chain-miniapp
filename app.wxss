@@ -1,18 +1,44 @@
 page {
-  background: #f8f3e8;
-  color: #332a20;
+  --paper: #FAF7F0;
+  --surface: #FFFFFF;
+  --surface-2: #F3EEE3;
+  --ink: #23261F;
+  --ink-2: #5E6357;
+  --ink-3: #9A9E92;
+  --line: #EAE3D4;
+  --line-2: #DCD3C0;
+  --brand: #2F5D3A;
+  --brand-deep: #1F4028;
+  --brand-tint: #EDF1E9;
+  --accent: #C4552D;
+
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   font-size: 28rpx;
   line-height: 1.5;
 }
 
 view,
+scroll-view,
 text,
+image,
 input,
 button {
   box-sizing: border-box;
+  max-width: 100%;
+}
+
+image {
+  display: block;
 }
 
 button::after {
   border: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
 }

@@ -1,34 +1,72 @@
 <view class="detail-page">
-  <view wx:if="{{state === 'loading'}}" class="inline-state">正在加载产品详情…</view>
-  <state-view
-    wx:elif="{{state === 'notFound'}}"
-    state="notFound"
-    message="商品已下架或不存在"
-    bind:back="onBack"
-  />
+  <view wx:if="{{state === 'loading'}}" class="inline-state">正在加载…</view>
+  <state-view wx:elif="{{state === 'notFound'}}" state="empty" message="商品已下架或不存在" />
   <state-view wx:elif="{{state === 'error'}}" state="error" message="{{errorMessage}}" bind:retry="onRetry" />
 
   <block wx:elif="{{detail}}">
-    <swiper class="hero" indicator-dots="{{detail.images.length > 1}}" circular>
-      <swiper-item wx:for="{{detail.images}}" wx:key="*this">
-        <image-view class="hero-image" src="{{item}}" hint="主图加载失败" />
-      </swiper-item>
-    </swiper>
+    <view class="hero">
+      <swiper class="hero-swiper" indicator-dots="{{detail.images.length > 1}}" circular>
+        <swiper-item wx:for="{{detail.images}}" wx:key="*this">
+          <image-view class="hero-image" src="{{item}}" hint="主图加载失败" />
+        </swiper-item>
+      </swiper>
+      <view class="back-btn" style="top:{{backTop}}px" hover-class="back-btn-hover" bindtap="onBack">
+        <view class="back-chevron"></view>
+      </view>
+    </view>
 
-    <view class="detail-card">
+    <view class="sheet">
+      <view class="tag">火锅食材</view>
       <view class="detail-name">{{detail.name}}</view>
-      <view class="detail-tags"><text>参考价</text></view>
-      <spec-list specifications="{{detail.specifications}}" />
-      <view class="notice-mini">{{detail.notice}}</view>
+      <view class="selling-point">火锅食材 · 每日分切</view>
+
+      <view class="price-line num">
+        <text wx:if="{{showCurrency}}" class="currency">¥</text>
+        <text class="amount">{{priceAmount}}</text>
+        <text wx:if="{{priceUnit}}" class="unit">{{priceUnit}}</text>
+      </view>
+      <view class="notice">{{detail.notice}}</view>
+
+      <view class="divider"></view>
+      <view class="section-title">选择规格</view>
+      <view
+        wx:for="{{detail.specifications}}"
+        wx:key="name"
+        class="spec-item {{selectedSpecIndex === index ? 'selected' : ''}}"
+        data-index="{{index}}"
+        hover-class="spec-hover"
+        bindtap="onSpecSelect"
+      >
+        <view class="spec-left">
+          <view class="spec-dot"></view>
+          <text class="spec-name">{{item.name}}</text>
+        </view>
+        <text class="spec-price num">{{item.priceDisplay}}</text>
+      </view>
+
+      <view class="divider"></view>
+      <view class="services">
+        <view class="service-item"><view class="service-check"></view><text>全程冷链</text></view>
+        <view class="service-item"><view class="service-check"></view><text>当日分切</text></view>
+        <view class="service-item"><view class="service-check"></view><text>支持验货</text></view>
+      </view>
+
+      <view class="divider"></view>
+      <view class="section-title">发货说明</view>
+      <view class="para">当日 16:00 前下单当天发出，次日早晨到达。整箱冰袋 + 泡沫箱，0–4℃ 冷藏，48 小时内食用。</view>
+
+      <view id="contact-card" class="contact-anchor">
+        <contact-card wx:if="{{detail.contact}}" contact="{{detail.contact}}" />
+      </view>
+      <view class="bottom-space" />
     </view>
 
-    <view class="info-card">
-      <view class="card-title">图文详情</view>
-      <rich-text class="rich" nodes="{{detail.detailHtml}}" />
+    <view class="buybar">
+      <view class="service-entry" hover-class="service-entry-hover" bindtap="onContactTap">
+        <image class="service-icon" src="/assets/icons/line/headset.png" mode="aspectFit" />
+        <text>客服</text>
+      </view>
+      <view class="primary-btn" hover-class="primary-btn-hover" bindtap="onContactTap">联系客服询价</view>
     </view>
-
-    <contact-card wx:if="{{detail.contact}}" contact="{{detail.contact}}" />
-
-    <button class="back" hover-class="none" bindtap="onBack">返回上一级</button>
   </block>
 </view>

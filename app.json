@@ -8,18 +8,18 @@
     "pages/mine/mine"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarBackgroundColor": "#FAF7F0",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "食材目录",
-    "backgroundColor": "#f7f7f5",
+    "backgroundColor": "#FAF7F0",
     "backgroundTextStyle": "light"
   },
   "tabBar": {
     "custom": true,
-    "color": "#9aa0a8",
-    "selectedColor": "#3f6b4a",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "black",
+    "color": "#9A9E92",
+    "selectedColor": "#2F5D3A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
     "list": [
       { "pagePath": "pages/index/index", "text": "首页" },
       { "pagePath": "pages/category/category", "text": "分类" },

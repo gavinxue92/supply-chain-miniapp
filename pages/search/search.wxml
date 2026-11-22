@@ -1,36 +1,71 @@
 <view class="search-page">
-  <page-header title="小陈食品-搜索商品" show-back="{{true}}" />
+  <page-header title="搜索" show-back="{{true}}" />
 
   <view class="search-head">
     <search-bar
-      placeholder="请输入关键字搜索"
+      placeholder="搜食材，如「毛肚」「雪花」"
       value="{{keyword}}"
       bind:input="onKeywordInput"
       bind:search="onSearchSubmit"
     />
   </view>
 
-  <view class="floating-music" bindtap="onUnavailable">
-    <image src="/assets/icons/line/music-note.png" mode="aspectFit" />
-  </view>
-
   <block wx:if="{{state === 'idle'}}">
-    <view wx:if="{{history.length > 0}}" class="history-section">
-      <view class="history-head">
-        <text class="history-title">搜索历史</text>
-        <image class="trash-icon" src="/assets/icons/line/trash.png" mode="aspectFit" bindtap="onClearHistory" />
-      </view>
-      <view class="history-list">
-        <view
-          wx:for="{{history}}"
-          wx:key="*this"
-          class="history-chip"
-          data-value="{{item}}"
-          bindtap="onHistorySelect"
-        >{{item}}</view>
+    <view class="sec-head tight">
+      <view class="sec-title">
+        <text class="sec-t">常搜</text>
+        <text class="sec-en">POPULAR</text>
       </view>
     </view>
-    <view wx:else class="inline-state">输入食材名称开始搜索</view>
+    <view class="chips">
+      <view
+        wx:for="{{hotKeywords}}"
+        wx:key="*this"
+        class="chip {{index === 0 ? 'hot' : ''}}"
+        hover-class="chip-hover"
+        data-value="{{item}}"
+        bindtap="onHotTap"
+      >{{item}}</view>
+    </view>
+
+    <block wx:if="{{history.length > 0}}">
+      <view class="sec-head">
+        <view class="sec-title">
+          <text class="sec-t">看过</text>
+          <text class="sec-en">RECENT</text>
+        </view>
+        <text class="sec-more" bindtap="onClearHistory">清空</text>
+      </view>
+      <view
+        wx:for="{{history}}"
+        wx:key="*this"
+        class="hist"
+        hover-class="hist-hover"
+        data-value="{{item}}"
+        bindtap="onHistorySelect"
+      >
+        <view class="hist-label">
+          <view class="hist-clock" />
+          <text class="hist-text">{{item}}</text>
+        </view>
+        <view class="hist-del" data-value="{{item}}" catchtap="onHistoryRemove" />
+      </view>
+    </block>
+
+    <block wx:if="{{recommended.length > 0}}">
+      <view class="sec-head">
+        <view class="sec-title">
+          <text class="sec-t">为你推荐</text>
+          <text class="sec-en">FOR YOU</text>
+        </view>
+      </view>
+      <product-row
+        wx:for="{{recommended}}"
+        wx:key="id"
+        product="{{item}}"
+        bind:select="onProductSelect"
+      />
+    </block>
   </block>
 
   <view wx:elif="{{state === 'loading'}}" class="inline-state">正在搜索…</view>
@@ -41,15 +76,23 @@
     message="{{submittedKeyword ? '没有找到相关产品，换个词试试' : '请输入搜索词'}}"
   />
   <block wx:else>
-    <view wx:if="{{submittedKeyword}}" class="result-head">“{{submittedKeyword}}” 的搜索结果</view>
-    <view class="product-grid">
-      <product-card wx:for="{{products}}" wx:key="id" product="{{item}}" bind:select="onProductSelect" />
+    <view class="sec-head">
+      <view class="sec-title">
+        <text class="sec-t">搜索结果</text>
+        <text class="sec-en">{{products.length}} 件</text>
+      </view>
+      <text class="sec-more">“{{submittedKeyword}}”</text>
     </view>
-    <view class="result-tip">共 {{products.length}} 条结果</view>
+    <product-row
+      wx:for="{{products}}"
+      wx:key="id"
+      product="{{item}}"
+      bind:select="onProductSelect"
+    />
   </block>
 
   <button wx:if="{{state === 'empty' || state === 'error'}}" class="home-button" hover-class="none" bindtap="onBackHome">
-    返回分类首页
+    回到首页
   </button>
   <view class="bottom-space" />
 </view>

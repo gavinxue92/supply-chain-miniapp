@@ -2,10 +2,11 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const catalog_1 = require("../../api/catalog");
 const environment_1 = require("../../config/environment");
+const search_1 = require("../../config/search");
 const app_state_1 = require("../../utils/app-state");
 const product_1 = require("../../utils/product");
 const race_1 = require("../../utils/race");
-const search_1 = require("../../utils/search");
+const search_2 = require("../../utils/search");
 const HISTORY_STORAGE_KEY = 'miniapp_search_history';
 const HISTORY_LIMIT = 10;
 Page({
@@ -18,11 +19,13 @@ Page({
         products: [],
         errorMessage: '',
         history: [],
+        hotKeywords: [],
+        recommended: [],
     },
     onLoad(options) {
-        this.debouncedSearch = (0, search_1.debounce)((value) => {
+        this.debouncedSearch = (0, search_2.debounce)((value) => {
             void this.runSearch(value);
-        }, search_1.SEARCH_DEBOUNCE_MS);
+        }, search_2.SEARCH_DEBOUNCE_MS);
         let history = [];
         try {
             const stored = wx.getStorageSync(HISTORY_STORAGE_KEY);
@@ -36,12 +39,16 @@ Page({
         this.setData({ history });
         const keyword = options.keyword ?? (0, app_state_1.getAppGlobalData)().searchKeyword ?? '';
         this.setData({ keyword });
-        if ((0, search_1.normalizeSearchKeyword)(keyword)) {
+        this.loadHotKeywords();
+        if ((0, search_2.normalizeSearchKeyword)(keyword)) {
             void this.runSearch(keyword);
+        }
+        else {
+            this.loadRecommended();
         }
     },
     onShow() {
-        const incoming = (0, search_1.normalizeSearchKeyword)((0, app_state_1.getAppGlobalData)().searchKeyword);
+        const incoming = (0, search_2.normalizeSearchKeyword)((0, app_state_1.getAppGlobalData)().searchKeyword);
         if (incoming && incoming !== this.data.submittedKeyword) {
             this.setData({ keyword: incoming });
             void this.runSearch(incoming);
@@ -54,7 +61,7 @@ Page({
         this.debouncedSearch?.cancel();
     },
     async runSearch(rawKeyword) {
-        const keyword = (0, search_1.normalizeSearchKeyword)(rawKeyword);
+        const keyword = (0, search_2.normalizeSearchKeyword)(rawKeyword);
         if (!keyword) {
             this.setData({ submittedKeyword: '', products: [], state: 'empty', errorMessage: '' });
             return;
@@ -62,13 +69,13 @@ Page({
         const token = this.requestGuard.begin();
         this.setData({ keyword, submittedKeyword: keyword, state: 'loading', products: [], errorMessage: '' });
         (0, app_state_1.setSearchKeyword)(keyword);
-        const result = await catalog_1.catalogApi.searchProducts(keyword);
+        const result = await catalog_1.catalogApi.searchProducts(keyword, { page: 1, pageSize: 20 });
         if (!this.requestGuard.isLatest(token)) {
             return;
         }
         this.saveHistory(keyword);
         if (result.kind === 'success') {
-            this.setData({ products: (0, product_1.toProductCards)(result.data, (0, environment_1.getApiBaseUrl)()), state: 'ready' });
+            this.setData({ products: (0, product_1.toProductRows)(result.data.items, (0, environment_1.getApiBaseUrl)()), state: 'ready' });
             return;
         }
         if (result.kind === 'empty') {
@@ -80,6 +87,38 @@ Page({
             state: 'error',
             errorMessage: result.kind === 'failure' ? result.message : catalog_1.SEARCH_LOAD_FAILED_MESSAGE,
         });
+    },
+    /** 热词由公开接口下发；失败或空表时不显示「常搜」区，不伪造数据。 */
+    loadHotKeywords() {
+        void catalog_1.catalogApi.getHotKeywords().then((result) => {
+            if (result.kind === 'success') {
+                this.setData({ hotKeywords: result.data });
+            }
+        });
+    },
+    /** 「为你推荐」按后端 sortOrder 取前 N 个已上架产品；失败或空表时不显示该区。 */
+    loadRecommended() {
+        void catalog_1.catalogApi.getRecommendedProducts(search_1.RECOMMENDED_LIMIT).then((result) => {
+            if (result.kind === 'success') {
+                this.setData({ recommended: (0, product_1.toProductRows)(result.data, (0, environment_1.getApiBaseUrl)()) });
+            }
+        });
+    },
+    onHotTap(event) {
+        this.debouncedSearch?.cancel();
+        this.setData({ keyword: event.currentTarget.dataset.value });
+        void this.runSearch(event.currentTarget.dataset.value);
+    },
+    onHistoryRemove(event) {
+        const target = event.currentTarget.dataset.value;
+        const history = this.data.history.filter((item) => item !== target);
+        this.setData({ history });
+        try {
+            wx.setStorageSync(HISTORY_STORAGE_KEY, history);
+        }
+        catch {
+            wx.showToast({ title: '搜索历史保存失败', icon: 'none' });
+        }
     },
     onKeywordInput(event) {
         this.setData({ keyword: event.detail.value });
@@ -126,9 +165,6 @@ Page({
                 wx.showToast({ title: '搜索历史已清除', icon: 'none' });
             },
         });
-    },
-    onUnavailable() {
-        wx.showToast({ title: '暂未开放', icon: 'none' });
     },
     onRetry() {
         void this.runSearch(this.data.submittedKeyword);

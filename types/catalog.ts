@@ -44,3 +44,34 @@ export interface PublicProductDetail {
   referencePriceNotice: string;
   contact?: ContactDisplay;
 }
+
+export type SortKey = 'default' | 'price' | 'latest';
+
+export interface ProductPageRequest {
+  page?: number;
+  pageSize?: number;
+  sort?: SortKey;
+}
+
+export interface ProductPage {
+  items: PublicProductSummary[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface BootstrapCategory {
+  id: number;
+  name: string;
+  sortOrder: number;
+  products: PublicProductSummary[];
+}
+
+export interface ShopInfo {
+  name: string;
+  slogan: string;
+  address: string;
+  hours: string;
+  phone: string;
+  wechat: string;
+}

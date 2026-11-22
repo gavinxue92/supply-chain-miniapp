@@ -3,7 +3,16 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const catalog_1 = require("../../api/catalog");
 const environment_1 = require("../../config/environment");
 const detail_1 = require("../../utils/detail");
+const product_1 = require("../../utils/product");
 const race_1 = require("../../utils/race");
+function splitPrice(priceDisplay) {
+    const separator = priceDisplay.indexOf('/');
+    return {
+        amount: separator >= 0 ? priceDisplay.slice(0, separator) : priceDisplay,
+        unit: separator >= 0 ? priceDisplay.slice(separator) : '',
+        showCurrency: priceDisplay !== '' && priceDisplay !== product_1.NEGOTIABLE_PRICE,
+    };
+}
 Page({
     requestGuard: (0, race_1.createLatestRequestGuard)(),
     data: {
@@ -11,9 +20,23 @@ Page({
         state: 'loading',
         errorMessage: '',
         detail: null,
+        backTop: 24,
+        selectedSpecIndex: 0,
+        priceAmount: '',
+        priceUnit: '',
+        showCurrency: true,
     },
     onLoad(options) {
-        this.setData({ productId: Number(options.id ?? 0) });
+        let statusBarHeight = 0;
+        if (typeof wx !== 'undefined') {
+            try {
+                statusBarHeight = wx.getSystemInfoSync().statusBarHeight || 0;
+            }
+            catch {
+                statusBarHeight = 0;
+            }
+        }
+        this.setData({ productId: Number(options.id ?? 0), backTop: statusBarHeight + 12 });
         void this.loadDetail();
     },
     async loadDetail() {
@@ -31,9 +54,16 @@ Page({
             this.setData({ state: 'error', errorMessage: result.message, detail: null });
             return;
         }
+        const detail = (0, detail_1.toProductDetailView)(result.data, (0, environment_1.getApiBaseUrl)());
+        const firstSpec = detail.specifications[0];
+        const price = splitPrice(firstSpec ? firstSpec.priceDisplay : '');
         this.setData({
             state: 'ready',
-            detail: (0, detail_1.toProductDetailView)(result.data, (0, environment_1.getApiBaseUrl)()),
+            detail,
+            selectedSpecIndex: 0,
+            priceAmount: price.amount,
+            priceUnit: price.unit,
+            showCurrency: price.showCurrency,
         });
     },
     onRetry() {
@@ -41,5 +71,16 @@ Page({
     },
     onBack() {
         wx.navigateBack();
+    },
+    onSpecSelect(event) {
+        const index = Number(event.currentTarget.dataset.index);
+        this.setData({ selectedSpecIndex: index });
+    },
+    onContactTap() {
+        if (!this.data.detail || !this.data.detail.contact) {
+            wx.showToast({ title: '暂无客服信息', icon: 'none' });
+            return;
+        }
+        wx.pageScrollTo({ selector: '#contact-card', offsetTop: -24, duration: 300 });
     },
 });

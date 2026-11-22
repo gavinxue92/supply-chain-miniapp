@@ -8,7 +8,7 @@ import {
   toSecondLevelFilters,
 } from '../utils/category';
 import { mergeCategoryPreview } from '../utils/preview';
-import { NEGOTIABLE_PRICE, toProductCardData, toProductCards } from '../utils/product';
+import { NEGOTIABLE_PRICE, toProductRowData, toProductRows } from '../utils/product';
 
 const tree: PublicCategory[] = [
   {
@@ -68,33 +68,43 @@ describe('分类产品预览', () => {
     expect(mergeCategoryPreview([[], []], 4)).toEqual([]);
   });
 
-  it('预览卡逐条展示规格、原样使用后端价格文案并拼接环境基址', () => {
+  it('商品行汇总规格名、原样使用后端价格文案并拼接环境基址', () => {
     const item = product(1001);
-    expect(toProductCardData(item, 'http://localhost:8080')).toEqual({
+    expect(toProductRowData(item, 'http://localhost:8080')).toEqual({
       id: 1001,
       imageUrl: 'http://localhost:8080/api/v1/media/6001',
       name: '产品 1001',
-      specifications: [{ name: '500g/份', priceDisplay: '¥12.30', isNegotiable: false }],
-      notice: '参考价仅供参考，实际价格以客服沟通为准',
+      specSummary: '500g/份',
+      priceDisplay: '¥12.30',
+      showCurrency: true,
     });
   });
 
-  it('批量产品卡映射保持后端顺序', () => {
-    expect(toProductCards([product(1001), product(1002)], 'http://localhost:8080').map((item) => item.id)).toEqual([
+  it('批量商品行映射保持后端顺序', () => {
+    expect(toProductRows([product(1001), product(1002)], 'http://localhost:8080').map((item) => item.id)).toEqual([
       1001, 1002,
     ]);
   });
 
-  it('无参考价的规格逐条原样展示面议', () => {
+  it('面议价格不显示货币符号，规格名以斜杠拼接', () => {
     const item = product(1002);
     item.specifications = [
-      { name: '500g/份', priceDisplay: '¥12.30' },
-      { name: '1kg/份', priceDisplay: NEGOTIABLE_PRICE },
+      { name: '500g/份', priceDisplay: NEGOTIABLE_PRICE },
+      { name: '1kg/份', priceDisplay: '¥20.00' },
     ];
-    expect(toProductCardData(item, 'http://localhost:8080').specifications).toEqual([
-      { name: '500g/份', priceDisplay: '¥12.30', isNegotiable: false },
-      { name: '1kg/份', priceDisplay: NEGOTIABLE_PRICE, isNegotiable: true },
-    ]);
+    const row = toProductRowData(item, 'http://localhost:8080');
+    expect(row.priceDisplay).toBe(NEGOTIABLE_PRICE);
+    expect(row.showCurrency).toBe(false);
+    expect(row.specSummary).toBe('500g/份/1kg/份');
+  });
+
+  it('没有规格时价格为空且不显示货币符号', () => {
+    const item = product(1003);
+    item.specifications = [];
+    const row = toProductRowData(item, 'http://localhost:8080');
+    expect(row.priceDisplay).toBe('');
+    expect(row.showCurrency).toBe(false);
+    expect(row.specSummary).toBe('');
   });
 });
 

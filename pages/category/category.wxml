@@ -1,6 +1,6 @@
 <view class="category-page">
   <page-header
-    title="小陈食品"
+    title="全部商品"
     show-home="{{true}}"
     show-search="{{true}}"
     bind:search="onSearchTap"
@@ -34,7 +34,7 @@
       <view wx:for="{{groups}}" wx:for-item="group" wx:key="id" id="{{group.id}}" class="product-group">
         <view class="group-title">{{group.name}}</view>
 
-        <view wx:if="{{group.state === 'idle' || group.state === 'loading'}}" class="group-state">加载中</view>
+        <view wx:if="{{group.state === 'loading'}}" class="group-state">加载中</view>
         <view wx:elif="{{group.state === 'error'}}" class="group-state">
           <text class="group-error">{{group.message}}</text>
           <view class="group-retry" hover-class="retry-hover" data-id="{{group.categoryId}}" bindtap="onRetryGroup">重试</view>

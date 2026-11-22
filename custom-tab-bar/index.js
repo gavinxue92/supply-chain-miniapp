@@ -3,18 +3,30 @@ Component({
     data: {
         active: 0,
         list: [
-            { pagePath: '/pages/index/index', text: '首页', icon: '/assets/icons/home.png' },
-            { pagePath: '/pages/category/category', text: '分类', icon: '/assets/icons/category.png' },
-            { pagePath: '/pages/mine/mine', text: '我的', icon: '/assets/icons/user.png' },
+            {
+                pagePath: '/pages/index/index',
+                text: '首页',
+                icon: '/assets/icons/tab/home.png',
+                iconActive: '/assets/icons/tab/home-active.png',
+            },
+            {
+                pagePath: '/pages/category/category',
+                text: '分类',
+                icon: '/assets/icons/tab/grid.png',
+                iconActive: '/assets/icons/tab/grid-active.png',
+            },
+            {
+                pagePath: '/pages/mine/mine',
+                text: '我的',
+                icon: '/assets/icons/tab/user.png',
+                iconActive: '/assets/icons/tab/user-active.png',
+            },
         ],
     },
     methods: {
         onTap(event) {
-            const { index, path } = event.currentTarget.dataset;
-            if (index === this.data.active) {
-                return;
-            }
-            wx.switchTab({ url: path });
+            // 不依据 active 拦截：active 由各页面 onShow 写入，同步滞后会误吞点击。
+            wx.switchTab({ url: event.currentTarget.dataset.path });
         },
     },
 });
