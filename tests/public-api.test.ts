@@ -114,6 +114,18 @@ describe('公开目录接口封装', () => {
     expect(result.data.length).toBeLessThanOrEqual(PREVIEW_PRODUCT_LIMIT);
   });
 
+  it('搜索带分页参数时生成规范的单一问号查询串', async () => {
+    const { request, spy } = fakeRequestClient(() => ({ kind: 'success', data: page([]) }));
+    const api = createCatalogApi(request);
+
+    await api.searchProducts('毛肚', { page: 1, pageSize: 20 });
+
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.calls[0][0]).toBe(
+      `/api/v1/products/search?q=${encodeURIComponent('毛肚')}&page=1&pageSize=20`,
+    );
+  });
+
   it('公开目录接口的搜索调用不传分类筛选参数', async () => {
     const { request, spy } = fakeRequestClient(() => ({ kind: 'success', data: page([summary(1002), summary(1001)]) }));
     const api = createCatalogApi(request);

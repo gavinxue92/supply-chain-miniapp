@@ -169,9 +169,19 @@ Page({
     onRetry() {
         void this.runSearch(this.data.submittedKeyword);
     },
-    onBackHome() {
+    /** 空态/错误态的「返回」：回到初始搜索页（常搜、历史、推荐），不跳首页。 */
+    onBackToIdle() {
         this.debouncedSearch?.cancel();
-        wx.switchTab({ url: '/pages/index/index' });
+        (0, app_state_1.setSearchKeyword)('');
+        this.setData({
+            keyword: '',
+            submittedKeyword: '',
+            products: [],
+            state: 'idle',
+            errorMessage: '',
+        });
+        this.loadHotKeywords();
+        this.loadRecommended();
     },
     onProductSelect(event) {
         wx.navigateTo({ url: `/pages/detail/detail?id=${event.detail.id}` });

@@ -31,13 +31,13 @@ export interface CatalogApi {
   getShopInfo(): Promise<ApiResult<ShopInfo>>;
 }
 
-function pageQuery(page?: ProductPageRequest): string {
+function pageQuery(page?: ProductPageRequest, separator = '?'): string {
   if (!page) return '';
   const parts: string[] = [];
   if (page.page !== undefined) parts.push(`page=${page.page}`);
   if (page.pageSize !== undefined) parts.push(`pageSize=${page.pageSize}`);
   if (page.sort !== undefined) parts.push(`sort=${page.sort}`);
-  return parts.length > 0 ? `?${parts.join('&')}` : '';
+  return parts.length > 0 ? `${separator}${parts.join('&')}` : '';
 }
 
 export function createCatalogApi(request: RequestClient): CatalogApi {
@@ -56,7 +56,7 @@ export function createCatalogApi(request: RequestClient): CatalogApi {
 
     searchProducts: (keyword: string, page?: ProductPageRequest) =>
       request<ProductPage>(
-        `/api/v1/products/search?q=${encodeURIComponent(keyword)}${pageQuery(page)}`,
+        `/api/v1/products/search?q=${encodeURIComponent(keyword)}${pageQuery(page, '&')}`,
       ),
 
     getProductDetail: (productId: number) => request<PublicProductDetail>(`/api/v1/products/${productId}`),
