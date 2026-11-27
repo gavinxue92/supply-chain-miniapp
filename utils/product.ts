@@ -1,4 +1,5 @@
 import type { PublicProductSummary } from '../types/catalog';
+import { IMAGE_WIDTH } from '../config/image-sizes';
 import { resolveImageUrl } from './url';
 
 export const NEGOTIABLE_PRICE = '面议';
@@ -33,7 +34,7 @@ export function toProductRowData(product: PublicProductSummary, baseUrl: string)
   const priceDisplay = specs.length > 0 ? specs[0].priceDisplay : '';
   return {
     id: product.id,
-    imageUrl: resolveImageUrl(product.mainImageUrl, baseUrl),
+    imageUrl: resolveImageUrl(product.mainImageUrl, baseUrl, IMAGE_WIDTH.thumb),
     name: product.name,
     specSummary: specs.map((spec) => spec.name).join('/'),
     priceDisplay,

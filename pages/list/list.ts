@@ -4,21 +4,11 @@ import { shopInfo } from '../../config/shop';
 import type { ProductPage, PublicProductSummary, SortKey } from '../../types/catalog';
 import { toFirstLevelCategories } from '../../utils/category';
 import { copyContactValue } from '../../utils/contact-actions';
-import { NEGOTIABLE_PRICE } from '../../utils/product';
+import { toProductRows, type ProductRowData } from '../../utils/product';
 import { createLatestRequestGuard } from '../../utils/race';
 import type { ApiResult } from '../../utils/result';
-import { resolveImageUrl } from '../../utils/url';
 
 type ListState = 'loading' | 'ready' | 'empty' | 'error';
-
-interface ProductRowView {
-  id: number;
-  imageUrl: string;
-  name: string;
-  specSummary: string;
-  priceDisplay: string;
-  showCurrency: boolean;
-}
 
 const SORT_OPTIONS: Array<{ key: SortKey; label: string }> = [
   { key: 'default', label: '综合' },
@@ -26,22 +16,6 @@ const SORT_OPTIONS: Array<{ key: SortKey; label: string }> = [
   { key: 'latest', label: '最新' },
 ];
 const PAGE_SIZE = 20;
-
-function toRowViews(products: PublicProductSummary[]): ProductRowView[] {
-  const baseUrl = getApiBaseUrl();
-  return products.map((product) => {
-    const specs = product.specifications ?? [];
-    const priceDisplay = specs.length > 0 ? specs[0].priceDisplay : '';
-    return {
-      id: product.id,
-      imageUrl: resolveImageUrl(product.mainImageUrl, baseUrl),
-      name: product.name,
-      specSummary: specs.map((spec) => spec.name).join('/'),
-      priceDisplay,
-      showCurrency: priceDisplay !== '' && priceDisplay !== NEGOTIABLE_PRICE,
-    };
-  });
-}
 
 Page({
   requestGuard: createLatestRequestGuard(),
@@ -59,7 +33,7 @@ Page({
     activeSort: 'default' as SortKey,
     totalCount: 0,
     hasMore: false,
-    visibleProducts: [] as ProductRowView[],
+    visibleProducts: [] as ProductRowData[],
   },
 
   onLoad(options: Record<string, string | undefined>) {
@@ -124,7 +98,7 @@ Page({
       if (!append) this.setData({ state: 'empty', totalCount: 0, hasMore: false, visibleProducts: [] });
       return;
     }
-    const items = toRowViews(result.data.items);
+    const items = toProductRows(result.data.items, getApiBaseUrl());
     this.total = result.data.total;
     const visible = append ? [...this.data.visibleProducts, ...items] : items;
     this.setData({

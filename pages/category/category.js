@@ -6,23 +6,8 @@ const app_state_1 = require("../../utils/app-state");
 const category_1 = require("../../utils/category");
 const product_1 = require("../../utils/product");
 const race_1 = require("../../utils/race");
-const url_1 = require("../../utils/url");
 const REVERSE_HIGHLIGHT_DELAY = 50;
 const PROGRAMMATIC_SCROLL_WINDOW = 300;
-function toProductRows(products, baseUrl) {
-    return products.map((product) => {
-        const specs = product.specifications ?? [];
-        const priceDisplay = specs.length > 0 ? specs[0].priceDisplay : '';
-        return {
-            id: product.id,
-            imageUrl: (0, url_1.resolveImageUrl)(product.mainImageUrl, baseUrl),
-            name: product.name,
-            specSummary: specs.map((spec) => spec.name).join('/'),
-            priceDisplay,
-            showCurrency: priceDisplay !== '' && priceDisplay !== product_1.NEGOTIABLE_PRICE,
-        };
-    });
-}
 Page({
     requestGuard: (0, race_1.createLatestRequestGuard)(),
     groupGuards: {},
@@ -151,7 +136,7 @@ Page({
             return;
         }
         if (result.kind === 'success' || result.kind === 'empty') {
-            const products = result.kind === 'success' ? toProductRows(result.data.items, (0, environment_1.getApiBaseUrl)()) : [];
+            const products = result.kind === 'success' ? (0, product_1.toProductRows)(result.data.items, (0, environment_1.getApiBaseUrl)()) : [];
             this.productCache[categoryId] = products;
             this.setGroupPatch(index, {
                 state: products.length > 0 ? 'success' : 'empty',

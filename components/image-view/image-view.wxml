@@ -4,6 +4,7 @@
     class="image"
     src="{{src}}"
     mode="aspectFill"
+    lazy-load="{{lazyLoad}}"
     binderror="onError"
     bindtap="onTap"
     bindlongpress="onLongPress"

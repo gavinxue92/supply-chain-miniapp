@@ -45,12 +45,16 @@ JSON 接口统一包 `Result<T>`：
 | `GET` | `/api/v1/products/recommended` | `limit`（默认 2，夹到 1–12） | 搜索页「为你推荐」 | `PublicProductSummary[]` |
 | `GET` | `/api/v1/catalog/bootstrap` | 无 | 首屏聚合：分类 + 内嵌产品 | `BootstrapCategory[]` |
 | `GET` | `/api/v1/shop` | 无 | 店铺信息 | `ShopInfo` |
-| `GET` | `/api/v1/media/{id}` | 正整数 | 图片二进制 | **不是 `Result`** |
+| `GET` | `/api/v1/media/{id}` | 正整数 + 可选 `w` | 图片二进制 | **不是 `Result`** |
 
 - 路径参数必须数字，否则 `400`。
 - 分页参数：`page` 从 1 起（非法值按 1），`pageSize` 默认 20、上限 50（超出夹到 50），`sort` 取 `default`（sortOrder/id 升序）、`price`（首个规格参考价升序，无价在后）、`latest`（id 降序）；响应 `{items,total,page,pageSize}`，前端不得本地重排。搜索的 `default` 保持匹配度顺序。
 - 分类/产品/媒体不存在、停用或不可见时返回 `404`；不要把 `404` 当空列表或空详情。
 - 图片接口返回真实 `Content-Type`（jpeg/png/webp），可直接作为 `image` 组件源。
+- **图片必须带 `w` 参数取合适档位**，不要每次都拿原图。`w` 取 `160/240/320/480/640/750/1080/1440`，其它值会吸附到最近的档位；不传则返回原图。
+  - 落库的原图已在服务端压到最长边 1440 的 JPEG，因此 `w` 只在需要缩略时才有意义。
+  - 响应带 `ETag`，客户端携带 `If-None-Match` 可拿到 `304`（0 字节），缓存命中时二次打开不再走网络传输。
+  - 小程序侧统一用 `resolveImageUrl(path, baseUrl, width)`，档位常量见 `config/image-sizes.ts`。
 - **点击一级分类**返回其下所有启用二级分类的产品；直接挂在一级分类上的产品不会返回。
 - 热词由运营在管理端维护，公开接口只返回有序关键词数组；空表返回 `[]`，不伪造兜底词。
 - 推荐按 `sortOrder` 升序、同值按 `id` 升序取已上架且分类可见的产品；`limit` 不传时为 2，超出 1–12 会被夹到边界；空结果返回 `[]`。

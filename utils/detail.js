@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.resolveRichTextImages = resolveRichTextImages;
 exports.toContactCardView = toContactCardView;
 exports.toProductDetailView = toProductDetailView;
+const image_sizes_1 = require("../config/image-sizes");
 const product_1 = require("./product");
 const url_1 = require("./url");
 const RICH_IMAGE_SRC = /(<img\b[^>]*\bsrc\s*=\s*)(["'])([^"']*)\2/gi;
@@ -19,7 +20,9 @@ function toContactCardView(contact, baseUrl) {
         services: contact.services.map((service) => ({
             displayName: service.displayName,
             ...(service.wechatId ? { wechatId: service.wechatId } : {}),
-            ...(service.qrImageUrl ? { qrImageUrl: (0, url_1.resolveImageUrl)(service.qrImageUrl, baseUrl) } : {}),
+            ...(service.qrImageUrl
+                ? { qrImageUrl: (0, url_1.resolveImageUrl)(service.qrImageUrl, baseUrl, image_sizes_1.IMAGE_WIDTH.contact) }
+                : {}),
             ...(service.phone ? { phone: service.phone } : {}),
         })),
     };
@@ -28,7 +31,7 @@ function toProductDetailView(detail, baseUrl) {
     return {
         id: detail.id,
         name: detail.name,
-        images: [detail.mainImageUrl, ...detail.galleryImageUrls].map((path) => (0, url_1.resolveImageUrl)(path, baseUrl)),
+        images: [detail.mainImageUrl, ...detail.galleryImageUrls].map((path) => (0, url_1.resolveImageUrl)(path, baseUrl, image_sizes_1.IMAGE_WIDTH.detail)),
         detailHtml: resolveRichTextImages(detail.detailHtml, baseUrl),
         specifications: (0, product_1.toSpecViews)(detail.specifications),
         notice: detail.referencePriceNotice,

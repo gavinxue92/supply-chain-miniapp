@@ -31,9 +31,9 @@ describe('产品详情映射', () => {
     const view = toProductDetailView(detail, baseUrl);
 
     expect(view.images).toEqual([
-      'http://localhost:8080/api/v1/media/5001',
-      'http://localhost:8080/api/v1/media/5002',
-      'http://localhost:8080/api/v1/media/5003',
+      'http://localhost:8080/api/v1/media/5001?w=1080',
+      'http://localhost:8080/api/v1/media/5002?w=1080',
+      'http://localhost:8080/api/v1/media/5003?w=1080',
     ]);
     expect(view.detailHtml).toBe(
       '<p>产地直供，当日采摘。</p><img src="http://localhost:8080/api/v1/media/5004" alt="实物图">',
@@ -57,7 +57,7 @@ describe('产品详情映射', () => {
       {
         displayName: '采购咨询',
         wechatId: 'veg-buyer',
-        qrImageUrl: 'http://localhost:8080/api/v1/media/6001',
+        qrImageUrl: 'http://localhost:8080/api/v1/media/6001?w=480',
       },
       { displayName: '电话咨询', phone: '13800138000' },
     ]);

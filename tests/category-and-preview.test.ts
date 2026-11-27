@@ -72,7 +72,7 @@ describe('分类产品预览', () => {
     const item = product(1001);
     expect(toProductRowData(item, 'http://localhost:8080')).toEqual({
       id: 1001,
-      imageUrl: 'http://localhost:8080/api/v1/media/6001',
+      imageUrl: 'http://localhost:8080/api/v1/media/6001?w=320',
       name: '产品 1001',
       specSummary: '500g/份',
       priceDisplay: '¥12.30',

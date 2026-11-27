@@ -3,21 +3,11 @@ import { getApiBaseUrl } from '../../config/environment';
 import type { PublicProductSummary } from '../../types/catalog';
 import { setCategoryFilterOptions, setSearchKeyword } from '../../utils/app-state';
 import { toFirstLevelCategories, toSecondLevelFilters } from '../../utils/category';
-import { NEGOTIABLE_PRICE } from '../../utils/product';
+import { toProductRows, type ProductRowData } from '../../utils/product';
 import { createLatestRequestGuard, type LatestRequestGuard } from '../../utils/race';
-import { resolveImageUrl } from '../../utils/url';
 
 type CategoryState = 'loading' | 'ready' | 'empty' | 'error';
 type GroupState = 'idle' | 'loading' | 'success' | 'empty' | 'error';
-
-interface ProductRowView {
-  id: number;
-  imageUrl: string;
-  name: string;
-  specSummary: string;
-  priceDisplay: string;
-  showCurrency: boolean;
-}
 
 interface ProductGroupView {
   id: string;
@@ -26,7 +16,7 @@ interface ProductGroupView {
   name: string;
   state: GroupState;
   message: string;
-  products: ProductRowView[];
+  products: ProductRowData[];
 }
 
 interface CategoryPageData {
@@ -38,30 +28,15 @@ interface CategoryPageData {
   errorMessage: string;
 }
 
-type GroupPatchValue = string | number | ProductRowView[];
+type GroupPatchValue = string | number | ProductRowData[];
 
 const REVERSE_HIGHLIGHT_DELAY = 50;
 const PROGRAMMATIC_SCROLL_WINDOW = 300;
 
-function toProductRows(products: PublicProductSummary[], baseUrl: string): ProductRowView[] {
-  return products.map((product) => {
-    const specs = product.specifications ?? [];
-    const priceDisplay = specs.length > 0 ? specs[0].priceDisplay : '';
-    return {
-      id: product.id,
-      imageUrl: resolveImageUrl(product.mainImageUrl, baseUrl),
-      name: product.name,
-      specSummary: specs.map((spec) => spec.name).join('/'),
-      priceDisplay,
-      showCurrency: priceDisplay !== '' && priceDisplay !== NEGOTIABLE_PRICE,
-    };
-  });
-}
-
 Page({
   requestGuard: createLatestRequestGuard(),
   groupGuards: {} as Record<number, LatestRequestGuard>,
-  productCache: {} as Record<number, ProductRowView[] | undefined>,
+  productCache: {} as Record<number, ProductRowData[] | undefined>,
   groupOffsets: [] as number[],
   listScrollTop: 0,
   ignoreScrollUntil: 0,

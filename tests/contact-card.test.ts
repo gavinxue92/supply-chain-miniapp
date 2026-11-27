@@ -22,7 +22,7 @@ describe('客服卡片渲染', () => {
         {
           displayName: '采购咨询',
           wechatId: 'veg-buyer',
-          qrImageUrl: 'http://localhost:8080/api/v1/media/6001',
+          qrImageUrl: 'http://localhost:8080/api/v1/media/6001?w=480',
         },
         { displayName: '电话咨询', phone: '13800138000' },
         { displayName: '通用咨询' },

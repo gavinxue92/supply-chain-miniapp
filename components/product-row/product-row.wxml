@@ -1,5 +1,5 @@
 <view class="product-row" hover-class="row-hover" bindtap="onTap">
-  <image-view class="row-image" src="{{product.imageUrl}}" hint="图片加载失败" />
+  <image-view class="row-image" src="{{product.imageUrl}}" hint="图片加载失败" lazy-load="{{true}}" />
   <view class="row-body">
     <view class="row-name">{{product.name}}</view>
     <view wx:if="{{product.specSummary}}" class="row-spec">{{product.specSummary}}</view>

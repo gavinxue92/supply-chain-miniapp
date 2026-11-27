@@ -1,4 +1,5 @@
 import type { ContactDisplay, PublicProductDetail } from '../types/catalog';
+import { IMAGE_WIDTH } from '../config/image-sizes';
 import { toSpecViews, type ProductSpecView } from './product';
 import { resolveImageUrl } from './url';
 
@@ -39,7 +40,9 @@ export function toContactCardView(contact: ContactDisplay, baseUrl: string): Con
     services: contact.services.map((service) => ({
       displayName: service.displayName,
       ...(service.wechatId ? { wechatId: service.wechatId } : {}),
-      ...(service.qrImageUrl ? { qrImageUrl: resolveImageUrl(service.qrImageUrl, baseUrl) } : {}),
+      ...(service.qrImageUrl
+        ? { qrImageUrl: resolveImageUrl(service.qrImageUrl, baseUrl, IMAGE_WIDTH.contact) }
+        : {}),
       ...(service.phone ? { phone: service.phone } : {}),
     })),
   };
@@ -49,7 +52,9 @@ export function toProductDetailView(detail: PublicProductDetail, baseUrl: string
   return {
     id: detail.id,
     name: detail.name,
-    images: [detail.mainImageUrl, ...detail.galleryImageUrls].map((path) => resolveImageUrl(path, baseUrl)),
+    images: [detail.mainImageUrl, ...detail.galleryImageUrls].map((path) =>
+      resolveImageUrl(path, baseUrl, IMAGE_WIDTH.detail),
+    ),
     detailHtml: resolveRichTextImages(detail.detailHtml, baseUrl),
     specifications: toSpecViews(detail.specifications),
     notice: detail.referencePriceNotice,

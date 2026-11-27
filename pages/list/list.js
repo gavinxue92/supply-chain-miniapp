@@ -7,28 +7,12 @@ const category_1 = require("../../utils/category");
 const contact_actions_1 = require("../../utils/contact-actions");
 const product_1 = require("../../utils/product");
 const race_1 = require("../../utils/race");
-const url_1 = require("../../utils/url");
 const SORT_OPTIONS = [
     { key: 'default', label: '综合' },
     { key: 'price', label: '价格' },
     { key: 'latest', label: '最新' },
 ];
 const PAGE_SIZE = 20;
-function toRowViews(products) {
-    const baseUrl = (0, environment_1.getApiBaseUrl)();
-    return products.map((product) => {
-        const specs = product.specifications ?? [];
-        const priceDisplay = specs.length > 0 ? specs[0].priceDisplay : '';
-        return {
-            id: product.id,
-            imageUrl: (0, url_1.resolveImageUrl)(product.mainImageUrl, baseUrl),
-            name: product.name,
-            specSummary: specs.map((spec) => spec.name).join('/'),
-            priceDisplay,
-            showCurrency: priceDisplay !== '' && priceDisplay !== product_1.NEGOTIABLE_PRICE,
-        };
-    });
-}
 Page({
     requestGuard: (0, race_1.createLatestRequestGuard)(),
     categoryId: 0,
@@ -106,7 +90,7 @@ Page({
                 this.setData({ state: 'empty', totalCount: 0, hasMore: false, visibleProducts: [] });
             return;
         }
-        const items = toRowViews(result.data.items);
+        const items = (0, product_1.toProductRows)(result.data.items, (0, environment_1.getApiBaseUrl)());
         this.total = result.data.total;
         const visible = append ? [...this.data.visibleProducts, ...items] : items;
         this.setData({
