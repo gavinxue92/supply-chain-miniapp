@@ -1,77 +1,68 @@
-import { catalogApi } from '../../api/catalog';
-import { shopInfo } from '../../config/shop';
-import { copyContactValue, dialContactPhone } from '../../utils/contact-actions';
-import type { ShopInfo } from '../../types/catalog';
+import { memberApi } from '../../api/member';
+import { clearMemberSession, currentMemberState, memberCookie } from '../../utils/member-session';
+import { maskPhone } from '../../utils/member';
 
-function maskPhone(phone: string): string {
-  return /^(\d{3})\d{4}(\d{4})$/.test(phone)
-    ? phone.replace(/^(\d{3})\d{4}(\d{4})$/, '$1 **** $2')
-    : phone;
+interface MemberView {
+  phone: string;
+  registeredAt: string;
+  lastLoginAt: string;
+}
+
+interface MineData {
+  loggedIn: boolean;
+  member: MemberView | null;
+}
+
+function formatDate(value: string | null): string {
+  if (!value) {
+    return '—';
+  }
+  return value.slice(0, 10);
 }
 
 Page({
   data: {
-    shop: {
-      name: shopInfo.name,
-      slogan: shopInfo.slogan,
-      logoText: shopInfo.name.charAt(0),
-      address: shopInfo.address,
-      hours: shopInfo.hours,
-      phoneText: maskPhone(shopInfo.phone),
-      wechat: shopInfo.wechat,
-      ctaTitle: shopInfo.ctaTitle,
-      ctaDescription: shopInfo.ctaDescription,
-      version: shopInfo.version,
-    },
-    explanations: shopInfo.explanations,
-  },
-
-  shopContact: { phone: shopInfo.phone, wechat: shopInfo.wechat } as ShopInfo,
+    loggedIn: false,
+    member: null,
+  } as MineData,
 
   onShow() {
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
-      this.getTabBar().setData({ active: 2 });
+      this.getTabBar().setData({ active: 3 });
     }
-    void this.loadShop();
-  },
-
-  /** 店铺信息由后端下发；失败时保留 config 兜底，不影响页面可用。 */
-  async loadShop(): Promise<void> {
-    const result = await catalogApi.getShopInfo();
-    if (result.kind !== 'success') {
-      return;
-    }
-    const info = result.data;
-    this.shopContact = info;
+    const state = currentMemberState();
     this.setData({
-      'shop.name': info.name,
-      'shop.slogan': info.slogan,
-      'shop.logoText': info.name.charAt(0),
-      'shop.address': info.address,
-      'shop.hours': info.hours,
-      'shop.phoneText': maskPhone(info.phone),
-      'shop.wechat': info.wechat,
+      loggedIn: state !== null,
+      member: state ? {
+        phone: maskPhone(state.phone),
+        registeredAt: formatDate(state.registeredAt),
+        lastLoginAt: formatDate(state.lastLoginAt),
+      } : null,
     });
   },
 
-  onCall(): void {
-    void dialContactPhone(this.shopContact.phone).then((feedback) => {
-      wx.showToast({ title: feedback.message, icon: feedback.ok ? 'success' : 'none' });
-    });
+  onLoginTap(): void {
+    wx.navigateTo({ url: '/pages/login/login?from=mine' });
   },
 
-  onCopyWechat(): void {
-    void copyContactValue(this.shopContact.wechat, '微信号').then((feedback) => {
-      wx.showToast({ title: feedback.message, icon: feedback.ok ? 'success' : 'none' });
-    });
+  onRegisterTap(): void {
+    wx.navigateTo({ url: '/pages/register/register?from=mine' });
   },
 
-  onExplain(event: { currentTarget: { dataset: { key: string } } }): void {
-    const key = event.currentTarget.dataset.key;
-    const item = shopInfo.explanations.find((entry) => entry.key === key);
-    if (!item) {
-      return;
-    }
-    wx.showModal({ title: item.title, content: item.content, showCancel: false, confirmText: '知道了' });
+  onLogout(): void {
+    wx.showModal({
+      title: '退出登录',
+      content: '退出后将无法查看价格，确认退出吗？',
+      confirmText: '退出',
+      success: (result) => {
+        if (!result.confirm) {
+          return;
+        }
+        void memberApi.logout(memberCookie());
+        clearMemberSession();
+        this.setData({ loggedIn: false, member: null });
+        wx.showToast({ title: '已退出登录', icon: 'success' });
+      },
+    });
   },
 });

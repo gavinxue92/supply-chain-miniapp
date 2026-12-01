@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const member_session_1 = require("../../utils/member-session");
 const catalog_1 = require("../../api/catalog");
 const environment_1 = require("../../config/environment");
 const app_state_1 = require("../../utils/app-state");
@@ -25,6 +26,7 @@ Page({
         errorMessage: '',
     },
     onShow() {
+        this.setData({ loggedIn: (0, member_session_1.isLoggedIn)() });
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
             this.getTabBar().setData({ active: 1 });
         }

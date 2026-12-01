@@ -44,7 +44,7 @@
     </view>
     <view wx:if="{{featured.length === 0}}" class="featured-empty">暂无精选产品</view>
     <view wx:else class="featured-list">
-      <product-row wx:for="{{featured}}" wx:key="id" product="{{item}}" bind:select="onProductSelect" />
+      <product-row loggedIn="{{loggedIn}}" wx:for="{{featured}}" wx:key="id" product="{{item}}" bind:select="onProductSelect" />
     </view>
 
     <view class="promise">

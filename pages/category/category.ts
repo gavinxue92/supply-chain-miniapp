@@ -1,3 +1,4 @@
+import { isLoggedIn } from '../../utils/member-session';
 import { catalogApi } from '../../api/catalog';
 import { getApiBaseUrl } from '../../config/environment';
 import type { PublicProductSummary } from '../../types/catalog';
@@ -52,6 +53,7 @@ Page({
   } as CategoryPageData,
 
   onShow() {
+    this.setData({ loggedIn: isLoggedIn() });
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ active: 1 });
     }

@@ -3,6 +3,7 @@
 > 本文界定**做什么**（范围、用户故事、验收接缝），不界定长什么样。
 > 视觉与页面结构以 `design/DESIGN.md` 为准；两者冲突时，视觉细节听 DESIGN.md，
 > 范围与业务规则听本文。首页形态已由设计板替换（原「分类首页 + 温度卡」方案作废）。
+> 会员范围以「轻量会员」为界：只做身份与价格可见性，不做会员价/积分/订单。
 
 ## Problem Statement
 
@@ -40,6 +41,12 @@
 24. As a customer, I want switching environments to require no code changes, so that the same package works in development and production.
 25. As an operator, I want the mini program to never call admin endpoints, so that public browsing stays separated from management operations.
 26. As a customer, I want to see a small product preview on the homepage, so that I can discover products without entering a category first.
+27. As a visitor, I want all prices hidden until I log in, so that prices are only shown to registered members.
+28. As a visitor, I want to tap "登录查看价格" on the detail page and land on the login page, so that I can sign in to see prices.
+29. As a visitor, I want to switch between login and registration, so that I can create an account with my phone number and a 6-digit numeric password.
+30. As a member, I want to be taken back to the page I came from with prices visible right after login, so that I do not lose my place.
+31. As a member, I want my login session kept for 7 days and to log out from the "我的" tab, so that I control my session.
+32. As an operator, I want to search and disable members in the admin console, so that I can manage access.
 
 ## Implementation Decisions
 
@@ -68,9 +75,9 @@ A good test verifies externally observable behavior through a public interface, 
 ## Out of Scope
 
 - Any change to the backend contract, new public endpoints or new pagination parameters.
-- Admin endpoints, backend sessions, CSRF tokens, customer accounts, login or identity.
+- Admin endpoints, backend admin sessions, CSRF tokens; member identity is limited to phone+password login and price visibility (no member-only pricing, points or orders).
 - Cart, ordering, payment, inventory deduction or treating specifications as purchasable SKUs.
-- WeChat customer service sessions, online chat or message pushing.
+- WeChat customer service sessions, online chat or message pushing; SMS codes and WeChat one-tap login are not integrated — their entries on the login page only show a "暂未开放" hint.
 - Product sharing parameters, client identity tracking, price range or sort switching.
 - Cross-end frameworks, mock data as a long-term contract, or hard-coded contact information.
 - The two-level category homepage and "no search in V1" scope in the older `mini-program.md`; that document remains authoritative only for interface fields and backend rules.

@@ -41,7 +41,7 @@
         </view>
         <view wx:elif="{{group.state === 'empty'}}" class="group-state">暂无产品</view>
         <block wx:else>
-          <product-row
+          <product-row loggedIn="{{loggedIn}}"
             wx:for="{{group.products}}"
             wx:for-item="product"
             wx:key="id"

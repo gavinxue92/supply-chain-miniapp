@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const member_session_1 = require("../../utils/member-session");
 const catalog_1 = require("../../api/catalog");
 const environment_1 = require("../../config/environment");
 const shop_1 = require("../../config/shop");
@@ -20,6 +21,7 @@ Page({
     total: 0,
     loadingMore: false,
     data: {
+        loggedIn: false,
         statusBarHeight: 0,
         categoryName: '',
         state: 'loading',
@@ -29,6 +31,9 @@ Page({
         totalCount: 0,
         hasMore: false,
         visibleProducts: [],
+    },
+    onShow() {
+        this.setData({ loggedIn: (0, member_session_1.isLoggedIn)() });
     },
     onLoad(options) {
         let statusBarHeight = 0;

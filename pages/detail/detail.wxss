@@ -273,3 +273,17 @@
 .primary-btn-hover {
   opacity: 0.85;
 }
+
+.price-mask {
+  color: var(--brand);
+  font-size: 34rpx;
+  font-weight: 500;
+}
+
+.price-mask-hover {
+  opacity: 0.7;
+}
+
+.spec-price-masked {
+  color: var(--ink-3);
+}

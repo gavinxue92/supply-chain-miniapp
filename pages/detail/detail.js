@@ -3,7 +3,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const catalog_1 = require("../../api/catalog");
 const environment_1 = require("../../config/environment");
 const detail_1 = require("../../utils/detail");
+const member_session_1 = require("../../utils/member-session");
 const product_1 = require("../../utils/product");
+const price_visibility_1 = require("../../utils/price-visibility");
 const race_1 = require("../../utils/race");
 function splitPrice(priceDisplay) {
     const separator = priceDisplay.indexOf('/');
@@ -25,6 +27,8 @@ Page({
         priceAmount: '',
         priceUnit: '',
         showCurrency: true,
+        loggedIn: false,
+        priceMask: price_visibility_1.LOGIN_TO_VIEW_PRICE,
     },
     onLoad(options) {
         let statusBarHeight = 0;
@@ -64,7 +68,14 @@ Page({
             priceAmount: price.amount,
             priceUnit: price.unit,
             showCurrency: price.showCurrency,
+            loggedIn: (0, member_session_1.isLoggedIn)(),
+            priceMask: price_visibility_1.LOGIN_TO_VIEW_PRICE,
         });
+    },
+    onShow() {
+        if (this.data.detail) {
+            this.setData({ loggedIn: (0, member_session_1.isLoggedIn)() });
+        }
     },
     onRetry() {
         void this.loadDetail();
@@ -75,6 +86,12 @@ Page({
     onSpecSelect(event) {
         const index = Number(event.currentTarget.dataset.index);
         this.setData({ selectedSpecIndex: index });
+    },
+    onPriceTap() {
+        if (this.data.loggedIn) {
+            return;
+        }
+        wx.navigateTo({ url: '/pages/login/login?from=detail&id=' + this.data.productId });
     },
     onContactTap() {
         if (!this.data.detail || !this.data.detail.contact) {

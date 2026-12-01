@@ -1,7 +1,9 @@
 import { catalogApi } from '../../api/catalog';
 import { getApiBaseUrl } from '../../config/environment';
 import { toProductDetailView, type ProductDetailView } from '../../utils/detail';
+import { isLoggedIn } from '../../utils/member-session';
 import { NEGOTIABLE_PRICE } from '../../utils/product';
+import { LOGIN_TO_VIEW_PRICE } from '../../utils/price-visibility';
 import { createLatestRequestGuard } from '../../utils/race';
 
 type DetailState = 'loading' | 'ready' | 'notFound' | 'error';
@@ -16,6 +18,8 @@ interface DetailData {
   priceAmount: string;
   priceUnit: string;
   showCurrency: boolean;
+  loggedIn: boolean;
+  priceMask: string;
 }
 
 function splitPrice(priceDisplay: string): { amount: string; unit: string; showCurrency: boolean } {
@@ -40,6 +44,8 @@ Page({
     priceAmount: '',
     priceUnit: '',
     showCurrency: true,
+    loggedIn: false,
+    priceMask: LOGIN_TO_VIEW_PRICE,
   } as DetailData,
 
   onLoad(options: Record<string, string | undefined>) {
@@ -83,7 +89,15 @@ Page({
       priceAmount: price.amount,
       priceUnit: price.unit,
       showCurrency: price.showCurrency,
+      loggedIn: isLoggedIn(),
+      priceMask: LOGIN_TO_VIEW_PRICE,
     });
+  },
+
+  onShow(): void {
+    if (this.data.detail) {
+      this.setData({ loggedIn: isLoggedIn() });
+    }
   },
 
   onRetry(): void {
@@ -97,6 +111,13 @@ Page({
   onSpecSelect(event: { currentTarget: { dataset: { index: number } } }): void {
     const index = Number(event.currentTarget.dataset.index);
     this.setData({ selectedSpecIndex: index });
+  },
+
+  onPriceTap(): void {
+    if (this.data.loggedIn) {
+      return;
+    }
+    wx.navigateTo({ url: '/pages/login/login?from=detail&id=' + this.data.productId });
   },
 
   onContactTap(): void {

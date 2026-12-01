@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const member_session_1 = require("../../utils/member-session");
 const catalog_1 = require("../../api/catalog");
 const environment_1 = require("../../config/environment");
 const home_visuals_1 = require("../../config/home-visuals");
@@ -12,6 +13,7 @@ const FEATURED_LIMIT = 3;
 Page({
     requestGuard: (0, race_1.createLatestRequestGuard)(),
     data: {
+        loggedIn: false,
         statusBarHeight: 0,
         state: 'loading',
         errorMessage: '',
@@ -46,6 +48,7 @@ Page({
         }
     },
     onShow() {
+        this.setData({ loggedIn: (0, member_session_1.isLoggedIn)() });
         if (typeof this.getTabBar === 'function' && this.getTabBar()) {
             this.getTabBar().setData({ active: 0 });
         }

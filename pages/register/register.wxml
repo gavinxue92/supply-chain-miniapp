@@ -1,0 +1,41 @@
+<view class="auth-page">
+  <view class="status-bar" style="height:{{statusBarHeight}}px"></view>
+  <view class="auth-nav">
+    <view class="back-btn" hover-class="back-hover" bindtap="onBack">
+      <view class="back-chevron"></view>
+    </view>
+    <text class="nav-title">注册</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <scroll-view class="auth-scroll" scroll-y>
+    <view class="brand-block">
+      <image class="brand-logo" src="/assets/icons/brand-logo.png" mode="aspectFit" />
+      <view class="brand-name">小陈食品</view>
+      <view class="brand-sub">手机号注册 · 6 位数字密码</view>
+    </view>
+
+    <view class="form-block">
+      <input class="field" type="number" maxlength="11" placeholder="请输入手机号码" value="{{phone}}" bindinput="onPhoneInput" />
+      <input class="field" password maxlength="72" placeholder="请输入密码" value="{{password}}" bindinput="onPasswordInput" />
+      <input class="field" password maxlength="72" placeholder="请再次输入密码" value="{{confirmPassword}}" bindinput="onConfirmInput" />
+      <view class="agreement">
+        <view class="check-box"></view>
+        <text>我已阅读并同意 </text>
+        <text class="link" bindtap="onAgreementTap">《用户使用协议》</text>
+        <text> 和 </text>
+        <text class="link" bindtap="onAgreementTap">《隐私协议》</text>
+      </view>
+      <view class="primary-btn" hover-class="primary-hover" bindtap="onSubmit">{{submitting ? '注册中…' : '注册'}}</view>
+      <view class="links-row">
+        <text class="link" bindtap="onLoginTap">已有账号？返回登录</text>
+        <text class="link" bindtap="onVerifyCodeTap">验证码登录</text>
+      </view>
+    </view>
+
+    <view class="divider-title">其它登录方式（限企业合作商家）</view>
+    <view class="one-tap" hover-class="one-tap-hover" bindtap="onOneTapLogin">一键登录</view>
+    <view wx:if="{{servicePhone}}" class="service-line" bindtap="onCallService">官方客服：{{servicePhone}}</view>
+    <view wx:else class="service-line">官方客服：暂无</view>
+  </scroll-view>
+</view>

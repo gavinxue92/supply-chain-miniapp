@@ -1,3 +1,4 @@
+import { isLoggedIn } from '../../utils/member-session';
 import { catalogApi } from '../../api/catalog';
 import { getApiBaseUrl } from '../../config/environment';
 import { shopInfo } from '../../config/shop';
@@ -25,6 +26,7 @@ Page({
   loadingMore: false,
 
   data: {
+    loggedIn: false,
     statusBarHeight: 0,
     categoryName: '',
     state: 'loading' as ListState,
@@ -34,6 +36,10 @@ Page({
     totalCount: 0,
     hasMore: false,
     visibleProducts: [] as ProductRowData[],
+  },
+
+  onShow() {
+    this.setData({ loggedIn: isLoggedIn() });
   },
 
   onLoad(options: Record<string, string | undefined>) {

@@ -183,8 +183,35 @@ h1,h2,h3,h4,p{margin:0}
 
 .foot-note{font-size:10px;color:var(--ink-3);text-align:center;line-height:1.8;padding:0 24px 20px}
 
+/* ============ 登录 / 注册 / 会员中心 ============ */
+.auth-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:44px;border-bottom:1px solid var(--line)}
+.auth-back{width:24px;height:24px;display:grid;place-items:center;color:var(--ink-2)}
+.auth-title{font-size:16px;font-weight:500;color:var(--ink)}
+.auth-body{flex:1;overflow-y:auto;padding:44px 24px 24px;background:var(--paper)}
+.auth-logo{width:88px;height:88px;border-radius:20px;overflow:hidden;margin:0 auto 12px;background:var(--brand)}
+.auth-logo img{width:100%;height:100%}
+.auth-brand{text-align:center;font-size:18px;font-weight:500;color:var(--brand-deep)}
+.auth-sub{text-align:center;font-size:11px;color:var(--ink-3);margin-top:6px}
+.auth-form{margin-top:40px}
+.auth-field{height:46px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;padding:0 14px;margin-bottom:12px}
+.auth-field input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:var(--ink)}
+.auth-field input::placeholder{color:var(--ink-3)}
+.auth-agree{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-2);margin:8px 0 20px}
+.auth-agree .box{width:14px;height:14px;border:1px solid var(--line-2);border-radius:3px;flex:none}
+.auth-agree a{color:var(--brand);text-decoration:none}
+.auth-primary{height:44px;border-radius:12px;background:var(--brand);color:#fff;font-size:14px;font-weight:500;display:grid;place-items:center;width:100%}
+.auth-links{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--brand)}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:44px 0 18px;font-size:10px;color:var(--ink-3)}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-one-tap{height:44px;border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface);font-size:13px;color:var(--ink-2)}
+.auth-hint{text-align:center;font-size:10px;color:var(--ink-3);margin-top:24px}
+.member-head{padding:24px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.member-id{display:flex;align-items:center;gap:12px}
+.member-avatar{width:52px;height:52px;border-radius:14px;background:var(--brand-tint);display:grid;place-items:center;color:var(--brand);font-size:19px}
+.member-phone{font-size:16px;font-weight:500;color:var(--ink)}
+.member-meta{font-size:11px;color:var(--ink-3);margin-top:4px}
 /* tabBar */
-.tabbar{height:60px;flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:0}
+.tabbar{height:60px;flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding-bottom:0}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink-3);font-size:10px;letter-spacing:.02em}
 .tab.on{color:var(--brand)}
 .tab svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -477,6 +504,10 @@ h1,h2,h3,h4,p{margin:0}
             <span>分类</span>
           </div>
           <div class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>关于我们</span>
+          </div>
+          <div class="tab">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>
             <span>我的</span>
           </div>
@@ -554,6 +585,10 @@ h1,h2,h3,h4,p{margin:0}
           <div class="tab on">
             <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
             <span>分类</span>
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>关于我们</span>
           </div>
           <div class="tab">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>
@@ -809,12 +844,108 @@ h1,h2,h3,h4,p{margin:0}
             <span>分类</span>
           </div>
           <div class="tab on">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>关于我们</span>
+          </div>
+          <div class="tab">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg>
             <span>我的</span>
           </div>
         </div>
       </div>
-      <p class="stage-note">砍到四块：品牌 + 店铺信息 + 联系方式 + 三条说明。原来的余额/积分/优惠券/会员卡/签到/订单/音乐按钮全部删除——它们是模板残留，不是你的业务。</p>
+      <p class="stage-note">原“我的”页整体迁到“关于我们”tab：品牌 + 店铺信息 + 联系方式 + 三条说明。会员能力移入新的“我的”tab。</p>
+    </div>
+
+    <!-- ---------- 登录页 ---------- -->
+    <div class="stage">
+      <div class="stage-tag"><b>登录页</b><i>pages/login</i></div>
+      <div class="screen">
+        <div class="statusbar"><span class="mono">9:41</span><span class="sb-right"><span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:9px"></i></span><span class="sb-bat"></span></span></div>
+        <div class="auth-head">
+          <div class="auth-back"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none"><path d="M15 5l-7 7 7 7"/></svg></div>
+          <div class="auth-title">登录</div>
+          <div style="width:24px"></div>
+        </div>
+        <div class="auth-body">
+          <div class="auth-logo"><img src="design/assets/brand-logo.png" alt="logo"></div>
+          <div class="auth-brand">小陈食品</div>
+          <div class="auth-sub">火锅食材供应 · 成都</div>
+          <div class="auth-form">
+            <div class="auth-field"><input placeholder="请输入手机号码" maxlength="11"></div>
+            <div class="auth-field"><input placeholder="请输入密码" type="password" maxlength="72"></div>
+            <div class="auth-agree"><span class="box"></span><span>我已阅读并同意 <a>《用户使用协议》</a> 和 <a>《隐私协议》</a></span></div>
+            <div class="auth-primary">登录</div>
+            <div class="auth-links"><span>立即注册</span><span>验证码登录</span></div>
+          </div>
+          <div class="auth-divider">其它登录方式（限企业合作商家）</div>
+          <div class="auth-one-tap"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg> 一键登录</div>
+          <div class="auth-hint">官方客服：138 0000 6688</div>
+        </div>
+      </div>
+      <p class="stage-note">logo 使用 assets/icons/brand-logo.png；协议勾选只展示不强制；验证码登录、一键登录点击统一提示“暂未开放”；左上角为返回上一页。</p>
+    </div>
+
+    <!-- ---------- 注册页 ---------- -->
+    <div class="stage">
+      <div class="stage-tag"><b>注册页</b><i>pages/register</i></div>
+      <div class="screen">
+        <div class="statusbar"><span class="mono">9:41</span><span class="sb-right"><span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:9px"></i></span><span class="sb-bat"></span></span></div>
+        <div class="auth-head">
+          <div class="auth-back"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none"><path d="M15 5l-7 7 7 7"/></svg></div>
+          <div class="auth-title">注册</div>
+          <div style="width:24px"></div>
+        </div>
+        <div class="auth-body">
+          <div class="auth-logo"><img src="design/assets/brand-logo.png" alt="logo"></div>
+          <div class="auth-brand">小陈食品</div>
+          <div class="auth-sub">手机号注册，6 位数字密码</div>
+          <div class="auth-form">
+            <div class="auth-field"><input placeholder="请输入手机号码" maxlength="11"></div>
+            <div class="auth-field"><input placeholder="请输入密码（6 位起数字）" type="password" maxlength="72"></div>
+            <div class="auth-field"><input placeholder="请再次输入密码" type="password" maxlength="72"></div>
+            <div class="auth-agree"><span class="box"></span><span>我已阅读并同意 <a>《用户使用协议》</a> 和 <a>《隐私协议》</a></span></div>
+            <div class="auth-primary">注册</div>
+            <div class="auth-links"><span>已有账号？返回登录</span><span>验证码登录</span></div>
+          </div>
+          <div class="auth-divider">其它登录方式（限企业合作商家）</div>
+          <div class="auth-one-tap"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg> 一键登录</div>
+          <div class="auth-hint">官方客服：138 0000 6688</div>
+        </div>
+      </div>
+      <p class="stage-note">注册页两次密码必须一致；手机号格式与查重由后端校验；成功/失败都有明确提示。</p>
+    </div>
+
+    <!-- ---------- 我的（会员中心） ---------- -->
+    <div class="stage">
+      <div class="stage-tag"><b>我的 · 会员中心</b><i>pages/mine</i></div>
+      <div class="screen">
+        <div class="statusbar"><span class="mono">9:41</span><span class="sb-right"><span class="sb-bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:9px"></i></span><span class="sb-bat"></span></span></div>
+        <div class="nav"><div class="nav-title">我的</div></div>
+        <div class="scroll">
+          <div class="member-head">
+            <div class="member-id">
+              <div class="member-avatar">陈</div>
+              <div>
+                <div class="member-phone">138 **** 6688</div>
+                <div class="member-meta">注册 2026-11-30 · 最近登录 09:41</div>
+              </div>
+            </div>
+          </div>
+          <div class="list-card" style="margin-top:16px">
+            <div class="list-item"><span>手机号</span><span class="r mono">138 **** 6688</span></div>
+            <div class="list-item"><span>注册时间</span><span class="r">2026-11-30</span></div>
+            <div class="list-item"><span>最近登录</span><span class="r">09:41</span></div>
+          </div>
+          <div style="margin:16px"><div class="btn-ghost" style="height:44px;border-radius:12px;display:grid;place-items:center;font-size:14px">退出登录</div></div>
+        </div>
+        <div class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span>首页</span></div>
+          <div class="tab"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>分类</span></div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="9"/><path d="M12 7v5l3 2"/></svg><span>关于我们</span></div>
+          <div class="tab on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg><span>我的</span></div>
+        </div>
+      </div>
+      <p class="stage-note">未登录时该 tab 显示“登录 / 注册”入口；已登录显示手机号、注册时间、最近登录时间与退出登录。</p>
     </div>
 
   </div>

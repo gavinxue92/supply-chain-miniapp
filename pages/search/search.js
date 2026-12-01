@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const member_session_1 = require("../../utils/member-session");
 const catalog_1 = require("../../api/catalog");
 const environment_1 = require("../../config/environment");
 const search_1 = require("../../config/search");
@@ -13,6 +14,7 @@ Page({
     requestGuard: (0, race_1.createLatestRequestGuard)(),
     debouncedSearch: undefined,
     data: {
+        loggedIn: false,
         keyword: '',
         submittedKeyword: '',
         state: 'idle',
@@ -48,6 +50,7 @@ Page({
         }
     },
     onShow() {
+        this.setData({ loggedIn: (0, member_session_1.isLoggedIn)() });
         const incoming = (0, search_2.normalizeSearchKeyword)((0, app_state_1.getAppGlobalData)().searchKeyword);
         if (incoming && incoming !== this.data.submittedKeyword) {
             this.setData({ keyword: incoming });

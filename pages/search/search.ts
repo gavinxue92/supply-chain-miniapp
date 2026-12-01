@@ -1,3 +1,4 @@
+import { isLoggedIn } from '../../utils/member-session';
 import { catalogApi, SEARCH_LOAD_FAILED_MESSAGE } from '../../api/catalog';
 import { getApiBaseUrl } from '../../config/environment';
 import { RECOMMENDED_LIMIT } from '../../config/search';
@@ -27,6 +28,7 @@ Page({
   debouncedSearch: undefined as DebouncedAction<string> | undefined,
 
   data: {
+    loggedIn: false,
     keyword: '',
     submittedKeyword: '',
     state: 'idle',
@@ -64,6 +66,7 @@ Page({
   },
 
   onShow() {
+    this.setData({ loggedIn: isLoggedIn() });
     const incoming = normalizeSearchKeyword(getAppGlobalData().searchKeyword);
     if (incoming && incoming !== this.data.submittedKeyword) {
       this.setData({ keyword: incoming });

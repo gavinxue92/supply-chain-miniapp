@@ -20,11 +20,12 @@
       <view class="detail-name">{{detail.name}}</view>
       <view class="selling-point">火锅食材 · 每日分切</view>
 
-      <view class="price-line num">
+      <view wx:if="{{loggedIn}}" class="price-line num">
         <text wx:if="{{showCurrency}}" class="currency">¥</text>
         <text class="amount">{{priceAmount}}</text>
         <text wx:if="{{priceUnit}}" class="unit">{{priceUnit}}</text>
       </view>
+      <view wx:else class="price-line price-mask" hover-class="price-mask-hover" bindtap="onPriceTap">{{priceMask}}</view>
       <view class="notice">{{detail.notice}}</view>
 
       <view class="divider"></view>
@@ -41,7 +42,8 @@
           <view class="spec-dot"></view>
           <text class="spec-name">{{item.name}}</text>
         </view>
-        <text class="spec-price num">{{item.priceDisplay}}</text>
+        <text wx:if="{{loggedIn}}" class="spec-price num">{{item.priceDisplay}}</text>
+        <text wx:else class="spec-price spec-price-masked">{{priceMask}}</text>
       </view>
 
       <view class="divider"></view>

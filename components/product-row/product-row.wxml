@@ -3,10 +3,13 @@
   <view class="row-body">
     <view class="row-name">{{product.name}}</view>
     <view wx:if="{{product.specSummary}}" class="row-spec">{{product.specSummary}}</view>
-    <view wx:if="{{product.priceDisplay}}" class="row-price">
-      <text wx:if="{{product.showCurrency}}" class="currency">¥</text>
-      <text class="amount num">{{amount}}</text>
-      <text wx:if="{{unit}}" class="unit">{{unit}}</text>
+    <view wx:if="{{product.priceDisplay || maskedPrice}}" class="row-price">
+      <block wx:if="{{maskedPrice !== '登录查看价格'}}">
+        <text wx:if="{{product.showCurrency}}" class="currency">¥</text>
+        <text class="amount num">{{amount}}</text>
+        <text wx:if="{{unit}}" class="unit">{{unit}}</text>
+      </block>
+      <text wx:else class="masked">{{maskedPrice}}</text>
     </view>
   </view>
   <view class="row-arrow"></view>

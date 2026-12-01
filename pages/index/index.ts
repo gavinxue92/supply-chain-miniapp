@@ -1,3 +1,4 @@
+import { isLoggedIn } from '../../utils/member-session';
 import { catalogApi } from '../../api/catalog';
 import { getApiBaseUrl } from '../../config/environment';
 import { categoryPhoto, HOME_HERO_CAPTION, HOME_HERO_IMAGE } from '../../config/home-visuals';
@@ -20,6 +21,7 @@ Page({
   requestGuard: createLatestRequestGuard(),
 
   data: {
+    loggedIn: false,
     statusBarHeight: 0,
     state: 'loading',
     errorMessage: '',
@@ -56,6 +58,7 @@ Page({
   },
 
   onShow() {
+    this.setData({ loggedIn: isLoggedIn() });
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ active: 0 });
     }

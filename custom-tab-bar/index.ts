@@ -22,6 +22,12 @@ Component({
         iconActive: '/assets/icons/tab/grid-active.png',
       },
       {
+        pagePath: '/pages/about/about',
+        text: '关于我们',
+        icon: '/assets/icons/tab/about.png',
+        iconActive: '/assets/icons/tab/about-active.png',
+      },
+      {
         pagePath: '/pages/mine/mine',
         text: '我的',
         icon: '/assets/icons/tab/user.png',

@@ -59,7 +59,7 @@
           <text class="sec-en">FOR YOU</text>
         </view>
       </view>
-      <product-row
+      <product-row loggedIn="{{loggedIn}}"
         wx:for="{{recommended}}"
         wx:key="id"
         product="{{item}}"
@@ -83,7 +83,7 @@
       </view>
       <text class="sec-more">“{{submittedKeyword}}”</text>
     </view>
-    <product-row
+    <product-row loggedIn="{{loggedIn}}"
       wx:for="{{products}}"
       wx:key="id"
       product="{{item}}"

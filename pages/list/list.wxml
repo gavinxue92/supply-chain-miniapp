@@ -25,7 +25,7 @@
 
   <block wx:else>
     <view class="product-list">
-      <product-row wx:for="{{visibleProducts}}" wx:key="id" product="{{item}}" bind:select="onProductSelect" />
+      <product-row loggedIn="{{loggedIn}}" wx:for="{{visibleProducts}}" wx:key="id" product="{{item}}" bind:select="onProductSelect" />
     </view>
     <view class="load-tip">{{hasMore ? '上滑加载更多' : '已显示全部产品'}}</view>
 

@@ -5,8 +5,14 @@ export const wxTransport: RequestTransport = (options: HttpRequestOptions): Prom
     wx.request({
       url: options.url,
       method: options.method,
+      data: options.body as Record<string, unknown> | undefined,
+      header: options.header,
       success: (response) => {
-        resolve({ statusCode: response.statusCode, data: response.data as unknown });
+        resolve({
+          statusCode: response.statusCode,
+          data: response.data as unknown,
+          header: response.header as Record<string, string | string[] | undefined>,
+        });
       },
       fail: (error) => {
         reject(error);

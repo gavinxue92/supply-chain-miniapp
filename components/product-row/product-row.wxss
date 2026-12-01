@@ -84,3 +84,8 @@
   border-right: 2rpx solid var(--ink-3);
   transform: rotate(45deg);
 }
+
+.masked {
+  color: var(--ink-3);
+  font-size: 24rpx;
+}

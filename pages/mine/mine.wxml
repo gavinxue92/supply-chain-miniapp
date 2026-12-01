@@ -2,61 +2,29 @@
   <page-header title="我的" />
 
   <view class="mine-content">
-    <view class="mine-head">
-      <view class="brand-logo">{{shop.logoText}}</view>
+    <view class="member-head">
+      <image class="member-logo" src="/assets/icons/brand-logo.png" mode="aspectFit" />
       <view class="brand-copy">
-        <view class="brand-name">{{shop.name}}</view>
-        <view class="brand-slogan">{{shop.slogan}}</view>
+        <view class="brand-name">小陈食品</view>
+        <view class="brand-slogan">火锅食材供应 · 成都</view>
       </view>
     </view>
 
-    <view class="info-card">
-      <view class="info-row">
-        <image class="info-icon" src="/assets/icons/line/map-pin.png" mode="aspectFit" />
-        <view class="info-copy">
-          <view class="info-key">地址</view>
-          <view class="info-value">{{shop.address}}</view>
-        </view>
+    <block wx:if="{{loggedIn && member}}">
+      <view class="info-card">
+        <view class="info-row"><view class="info-key">手机号</view><view class="info-value num">{{member.phone}}</view></view>
+        <view class="info-row"><view class="info-key">注册时间</view><view class="info-value">{{member.registeredAt}}</view></view>
+        <view class="info-row"><view class="info-key">最近登录</view><view class="info-value">{{member.lastLoginAt}}</view></view>
       </view>
-      <view class="info-row">
-        <image class="info-icon" src="/assets/icons/line/calendar-check.png" mode="aspectFit" />
-        <view class="info-copy">
-          <view class="info-key">营业时间</view>
-          <view class="info-value">{{shop.hours}}</view>
-        </view>
-      </view>
-      <view class="info-row" hover-class="info-row-hover" bindtap="onCall">
-        <image class="info-icon" src="/assets/icons/line/headset.png" mode="aspectFit" />
-        <view class="info-copy">
-          <view class="info-key">电话</view>
-          <view class="info-value num">{{shop.phoneText}}</view>
-        </view>
-      </view>
-    </view>
+      <view class="logout-btn" hover-class="logout-hover" bindtap="onLogout">退出登录</view>
+    </block>
 
-    <view class="cta-block">
-      <view class="cta-title">{{shop.ctaTitle}}</view>
-      <view class="cta-desc">{{shop.ctaDescription}}</view>
-      <view class="cta-row">
-        <view class="cta-wechat" hover-class="cta-wechat-hover" bindtap="onCopyWechat">微信号 {{shop.wechat}}</view>
-        <view class="cta-pill" hover-class="cta-pill-hover" bindtap="onCall">拨打电话</view>
+    <block wx:else>
+      <view class="login-card">
+        <view class="login-hint">登录后即可查看真实价格</view>
+        <view class="primary-btn" hover-class="primary-hover" bindtap="onLoginTap">登录</view>
+        <view class="secondary-btn" hover-class="secondary-hover" bindtap="onRegisterTap">立即注册</view>
       </view>
-    </view>
-
-    <view class="list-card">
-      <view
-        wx:for="{{explanations}}"
-        wx:key="key"
-        class="list-item"
-        hover-class="list-item-hover"
-        data-key="{{item.key}}"
-        bindtap="onExplain"
-      >
-        <text>{{item.title}}</text>
-        <view class="list-chevron"></view>
-      </view>
-    </view>
-
-    <view class="foot-note">{{shop.name}} · 版本 {{shop.version}}</view>
+    </block>
   </view>
 </view>
