@@ -45,8 +45,16 @@ Page({
         this.setData({ submitting: false });
     },
     onRegisterTap() {
-        const from = this.data.from ? `?from=${encodeURIComponent(this.data.from)}` : '';
-        wx.navigateTo({ url: `/pages/register/register${from}` });
+        const params = [];
+        if (this.data.from) {
+            params.push(`from=${encodeURIComponent(this.data.from)}`);
+        }
+        const phone = this.data.phone.trim();
+        if (phone) {
+            params.push(`phone=${encodeURIComponent(phone)}`);
+        }
+        const query = params.length ? `?${params.join('&')}` : '';
+        wx.navigateTo({ url: `/pages/register/register${query}` });
     },
     onAgreementTap() {
         (0, auth_page_1.showUnavailable)();

@@ -64,13 +64,25 @@ describe('会员 API', () => {
 
   it('未注册登录提示透传', async () => {
     const api = createMemberApi(
-      transport(401, { success: false, message: '该手机号未注册，请先注册' }),
+      transport(401, { success: false, message: '账户不存在，请注册' }),
       'http://localhost:8080',
     );
     const result = await api.login('13900001111', '123456');
     expect(result.kind).toBe('failure');
     if (result.kind === 'failure') {
-      expect(result.message).toBe('该手机号未注册，请先注册');
+      expect(result.message).toBe('账户不存在，请注册');
+    }
+  });
+
+  it('密码错误提示透传', async () => {
+    const api = createMemberApi(
+      transport(401, { success: false, message: '密码错误' }),
+      'http://localhost:8080',
+    );
+    const result = await api.login('13800001111', '999999');
+    expect(result.kind).toBe('failure');
+    if (result.kind === 'failure') {
+      expect(result.message).toBe('密码错误');
     }
   });
 

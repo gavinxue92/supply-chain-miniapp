@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const member_1 = require("../../api/member");
 const member_session_1 = require("../../utils/member-session");
-const member_1 = require("../../utils/member");
+const member_2 = require("../../utils/member");
 function formatDate(value) {
     if (!value) {
         return '—';
@@ -21,7 +22,7 @@ Page({
         this.setData({
             loggedIn: state !== null,
             member: state ? {
-                phone: (0, member_1.maskPhone)(state.phone),
+                phone: (0, member_2.maskPhone)(state.phone),
                 registeredAt: formatDate(state.registeredAt),
                 lastLoginAt: formatDate(state.lastLoginAt),
             } : null,
@@ -42,6 +43,7 @@ Page({
                 if (!result.confirm) {
                     return;
                 }
+                void member_1.memberApi.logout((0, member_session_1.memberCookie)());
                 (0, member_session_1.clearMemberSession)();
                 this.setData({ loggedIn: false, member: null });
                 wx.showToast({ title: '已退出登录', icon: 'success' });

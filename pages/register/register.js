@@ -7,7 +7,10 @@ Page({
         from: '',
     },
     onLoad(options) {
-        this.setData({ from: options.from ?? '' });
+        this.setData({
+            from: options.from ?? '',
+            phone: options.phone ?? '',
+        });
         void this.loadPhone();
     },
     async loadPhone() {

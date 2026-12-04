@@ -24,7 +24,10 @@ Page({
   } as RegisterData,
 
   onLoad(options: Record<string, string | undefined>) {
-    this.setData({ from: options.from ?? '' });
+    this.setData({
+      from: options.from ?? '',
+      phone: options.phone ?? '',
+    });
     void this.loadPhone();
   },
 

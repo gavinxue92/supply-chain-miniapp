@@ -60,6 +60,22 @@ function createMemberApi(transport, baseUrl) {
                 return { kind: 'failure', message: '网络异常，请检查网络后重试' };
             }
         },
+        async logout(cookie) {
+            if (!cookie) {
+                return;
+            }
+            try {
+                await (0, request_1.writeRequest)('/api/v1/members/logout', {
+                    body: {},
+                    cookie,
+                    baseUrl,
+                    transport,
+                });
+            }
+            catch {
+                // 退出以本地清理为准：网络失败不阻断用户退出。
+            }
+        },
     };
 }
 exports.memberApi = createMemberApi(wx_transport_1.wxTransport, (0, environment_1.getApiBaseUrl)());

@@ -80,12 +80,21 @@ export async function submitLogin(phone: string, password: string, from?: string
   return true;
 }
 
+function fillPreviousPagePhone(phone: string): void {
+  const pages = getCurrentPages();
+  const previous = pages[pages.length - 2] as
+    | { setData?: (data: Record<string, string>) => void }
+    | undefined;
+  previous?.setData?.({ phone });
+}
+
 export async function submitRegister(phone: string, password: string, from?: string): Promise<boolean> {
   const result = await memberApi.register(phone, password);
   if (result.kind === 'failure') {
     wx.showToast({ title: result.message, icon: 'none' });
     return false;
   }
+  fillPreviousPagePhone(phone);
   wx.showToast({ title: '注册成功，请登录', icon: 'success' });
   wx.navigateBack();
   return true;

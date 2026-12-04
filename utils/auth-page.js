@@ -69,12 +69,18 @@ async function submitLogin(phone, password, from, productId) {
     backAfterLogin(from, productId);
     return true;
 }
+function fillPreviousPagePhone(phone) {
+    const pages = getCurrentPages();
+    const previous = pages[pages.length - 2];
+    previous?.setData?.({ phone });
+}
 async function submitRegister(phone, password, from) {
     const result = await member_1.memberApi.register(phone, password);
     if (result.kind === 'failure') {
         wx.showToast({ title: result.message, icon: 'none' });
         return false;
     }
+    fillPreviousPagePhone(phone);
     wx.showToast({ title: '注册成功，请登录', icon: 'success' });
     wx.navigateBack();
     return true;
